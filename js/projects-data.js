@@ -3,6 +3,28 @@
 var PROJECTS = [
 
 	{
+		id: "network-scanner",
+		section: "Windows Apps",
+		title: "Network Scanner",
+		tags: ["C#", "WPF", ".NET 9", "Portable"],
+		image: "network-scanner.jpg",
+		description: "See every device on your home network and finally know what it is. Scans your subnet, works out each device&rsquo;s maker, name and open ports, and lets you label it with an owner, a location and a name you&rsquo;ll recognise. Labels follow the device by MAC address even when its IP changes, and you&rsquo;re warned when a known device turns up with a different MAC.",
+		features: [
+			{ label: "Discover", items: [
+				"Fast ping + ARP sweep of your subnet or any range",
+				"Host name, NetBIOS, vendor, ping, TTL &amp; open ports",
+				"Bonjour / UPnP announcements, deep scan for sleeping devices"
+			]},
+			{ label: "Organise", items: [
+				"Custom labels (owner, location, name) saved by MAC",
+				"MAC change alerts and search across every column",
+				"CSV export, dark &amp; light themes, single portable .exe"
+			]}
+		],
+		link: "https://github.com/NeHeGL/Network-Scanner"
+	},
+
+	{
 		id: "ai-avatar-studio",
 		section: "Windows Apps",
 		title: "AI Avatar Studio",
