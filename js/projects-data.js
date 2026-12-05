@@ -343,20 +343,20 @@ var PROJECTS = [
 		id: "txt2img",
 		section: "Windows Apps",
 		title: "TXT2IMG",
-		tags: ["C#", "WinUI 3", "Stable Diffusion XL", "100% Local"],
+		tags: ["C#", "WinUI 3", "FLUX.2 Klein", "SDXL", "100% Local"],
 		image: "txt2img.jpg",
-		description: "Generate images from text entirely on your own PC, then copy the result straight to your clipboard. No account, no API keys, no cloud — everything runs locally on your GPU.",
+		description: "Generate images from text entirely on your own PC, with two AI models in one simple app: FLUX.2 Klein and SDXL. No account, no API keys, no cloud, no setup. Download, extract, run.",
 		features: [
 			{ label: "Features", items: [
-				"39 style presets — Oil Painting, Anime, Cyberpunk &amp; more",
-				"Resolution 768 or 896 px; optional 4K upscale",
-				"\"New Variation\" img2img on a selected result",
+				"76 hand-tuned styles &mdash; Oil Painting, Anime, Cyberpunk, Wax Sculpture, X-Ray &amp; more",
+				"Real display sizes from 240p to 2K, plus AI upscale to 4K or 8K",
+				"\"New Variation\" on a selected result",
 				"5 variations generated per prompt"
 			]},
 			{ label: "Models", items: [
-				"Stable Diffusion XL via OnnxStack &amp; DirectML",
-				"DreamShaper XL Lightning, distilled for speed",
-				"Model auto-downloads on first use (resumable)",
+				"FLUX.2 Klein 4B and SDXL (DreamShaper XL Lightning), switch in one click",
+				"Runs on 8 GB to 32 GB graphics cards (NVIDIA, AMD, Intel)",
+				"Models auto-download on first use (resumable)",
 				"Copy to clipboard or save as PNG"
 			]}
 		],
