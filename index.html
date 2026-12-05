@@ -1,404 +1,105 @@
-<html>
-<head>
-<meta charset="UTF-8" />
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeff Molofee — Developer Portfolio</title>
-<link rel="stylesheet" type="text/css" href="css/style.css" />
-<meta name="apple-itunes-app" content="app-id=913831902" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="apple-itunes-app" content="app-id=913831902">
 <style>
-/* ── Monochrome Print: black canvas, crisp white print-card boxes, sharp serif, full-color screenshots ── */
-:root {
-	--page-bg: #000000;
-	--text: #161616;
-	--muted: #4a4a4a;
-	--heading: #0a0a0a;
-	--accent: #b3261e;
-	--card-bg: #ffffff;
-	--card-border: #161616;
-	--serif: Georgia, 'Times New Roman', Cambria, serif;
-}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+:root{--bg:#0d0b14;--panel:#17141f;--card:#1b1826;--line:#2f2a44;--text:#f2f0f9;--muted:#b4afc8;--a:#a78bfa;--b:#f472b6;--side:290px}
+body{background:radial-gradient(1000px 600px at 20% -5%,#2c1b5a 0%,transparent 60%),radial-gradient(900px 600px at 100% 12%,#3b1742 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--text);font:17px/1.65 'Segoe UI',system-ui,sans-serif;display:flex;min-height:100vh}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+/* sidebar */
+.side{width:var(--side);flex:0 0 var(--side);height:100vh;position:sticky;top:0;padding:30px 22px 24px;background:rgba(10,8,16,.82);border-right:1px solid var(--line);display:flex;flex-direction:column;backdrop-filter:blur(8px)}
+.side img.logo{height:52px;align-self:flex-start;margin:0 10px 8px}
+.side .who{color:var(--muted);font-size:15px;margin:0 10px 30px;line-height:1.5}.side .who b{color:#fff;font-weight:600}
+.side nav a.nv{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:17px;padding:13px 14px;border-radius:11px;margin-bottom:4px;transition:.15s}
+.side nav a.nv:hover{background:#171325;color:#fff;text-decoration:none}
+.side nav a.nv.on{background:linear-gradient(90deg,rgba(167,139,250,.22),rgba(244,114,182,.12));color:#fff;box-shadow:inset 3px 0 0 var(--a)}
+.ct{font-size:13px;font-weight:600;background:#1f1b2e;border-radius:999px;padding:1px 10px;color:var(--muted)}
+.new{font-size:10px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,var(--a),var(--b));color:#15101f;border-radius:999px;padding:2px 8px;margin-left:8px}
+.side .sp{flex:1}
+.side .foot{font-size:14px;color:var(--muted);padding:0 10px;line-height:1.8}.side .foot a{color:#cfc8ee;margin-right:12px}
+/* main */
+main{flex:1;min-width:0;padding:0 44px}
+.inner{max-width:1280px;margin:0 auto}
+.hero{padding:56px 0 34px}
+.hero h1{font-size:56px;line-height:1.06;letter-spacing:-1.2px;max-width:900px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:20px;max-width:680px;margin-top:16px}
+/* featured */
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center;background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(244,114,182,.07));border:1px solid #43395f;border-radius:24px;padding:40px;margin-bottom:20px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--b);margin-bottom:12px}
+.feat h2{font-size:38px;line-height:1.12;letter-spacing:-.5px;margin-bottom:14px}
+.feat p{color:#cbc6dd;font-size:18px;margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tag{font-size:13px;color:#e2d9ff;background:#251f3b;border:1px solid #43395f;border-radius:999px;padding:3px 13px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:11px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;border:1px solid transparent}
+.btn.main{background:linear-gradient(90deg,var(--a),var(--b));color:#15101f}.btn.main:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.ghost{background:transparent;border-color:#52476f;color:#e6e0f7}.btn.ghost:hover{background:#221d36;text-decoration:none}
+.shot{border-radius:16px;border:1px solid var(--line);background:#07050d;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.5)}.shot img{width:100%;display:block;border-radius:9px}
+/* sections */
+section.cat{padding:56px 0 30px;min-height:100vh;display:flex;flex-direction:column;scroll-snap-align:start}.home{scroll-snap-align:start}.next{align-self:center;margin-top:auto;padding-top:34px;color:var(--muted);font-size:15px;letter-spacing:.5px;text-decoration:none;animation:bob 2s ease-in-out infinite;cursor:pointer}.next:hover{color:#fff}.home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}.cue{align-self:center;margin-top:34px;color:var(--muted);font-size:15px;letter-spacing:.5px;text-decoration:none;animation:bob 2s ease-in-out infinite}.cue:hover{color:#fff}@keyframes bob{50%{transform:translateY(6px)}}.hero,.feat{animation:fadeup .35s ease}.gone{display:none!important}.endnote{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 8px;color:var(--muted);font-size:16px}@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+.sh h2{font-size:34px;letter-spacing:-.4px}.sh .n{color:var(--muted);font-size:16px}.sh p{flex-basis:100%;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:#7a62d8;box-shadow:0 18px 44px rgba(120,80,230,.28);outline:none}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:#07050d;border-bottom:1px solid var(--line);position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .cb{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:23px;letter-spacing:-.2px}
+.card .meta{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--a)}
+.card p{color:var(--muted);font-size:16px;line-height:1.55;flex:1}
+.card .more{color:var(--b);font-weight:600;font-size:15px;margin-top:6px}
+footer.f{margin-top:60px;border-top:1px solid var(--line);padding:30px 0 10px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+/* drawer */
+#modal{position:fixed;top:0;right:0;bottom:0;left:var(--side);background:rgba(6,3,14,.45);display:flex;justify-content:flex-end;z-index:50;opacity:0;visibility:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .35s ease,visibility 0s linear .4s}#modal.open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.m-box{position:relative;background:#16131f;border-left:1px solid var(--line);width:100%;height:100%;overflow:auto;padding:44px 56px 60px;transform:translateX(100%);transition:transform .42s cubic-bezier(.22,.61,.36,1);box-shadow:-24px 0 60px rgba(0,0,0,.5)}#modal.open .m-box{transform:none}
 
-body { background-color: var(--page-bg); color: var(--text); font-family: var(--serif); }
-.master { background: var(--page-bg); }
-h1 { color: var(--heading); font-family: var(--serif); }
-a, a:visited { color: var(--accent); }
-a:hover { color: #7a1a14; }
-li { color: var(--muted); }
-.site-header { border-bottom: 1px solid #333; }
-.project-description { color: var(--muted); }
-.features-label { color: var(--accent); font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 13px; }
-.press-quotes { color: #6a6a6a; }
-.press-quotes a { color: var(--accent); }
+.m-close{position:absolute;top:16px;right:18px;background:#221e33;border:1px solid var(--line);color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.d-title{font-size:40px;margin:4px 48px 12px 0;letter-spacing:-.4px}.d-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.d-tag{font-size:12.5px;color:#e2d9ff;background:#251f3b;border:1px solid #43395f;border-radius:999px;padding:2px 12px}
+.d-img{background:#07050d;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:22px;text-align:center}.d-img img{max-width:100%;max-height:440px;object-fit:contain;border-radius:8px}
+.d-desc{color:#c9c4dc;font-size:17px;margin-bottom:22px}.d-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+.d-label{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--a);margin:6px 0 6px}
+.d-cols ul{list-style:none}.d-cols li{color:#bcb6d2;font-size:16px;padding:3px 0 3px 18px;position:relative}.d-cols li:before{content:'';position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:linear-gradient(90deg,var(--a),var(--b))}
+.d-link,.d-retired{display:inline-block;margin-top:26px;padding:13px 26px;border-radius:11px;font-weight:700;font-size:16px}.d-link{background:linear-gradient(90deg,var(--a),var(--b));color:#15101f}.d-link:hover{text-decoration:none;filter:brightness(1.08)}.d-retired{border:1px solid var(--line);color:var(--muted)}
+.d-press{color:var(--muted);font-size:14px;margin-top:18px}body.noscroll{overflow:hidden}#m-body>.d-btns{justify-self:start;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:26px;min-width:290px}.d-btns .d-link{text-align:center}.d-btns .d-link{margin-top:0}.d-btns .d-link:not(.d-dl){background:transparent;color:#fff;border:1px solid var(--line)}.d-btns .d-link:not(.d-dl):hover{border-color:var(--a)}
+/*drawer grid*/#m-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px;align-content:start;max-width:1500px;margin:0 auto}#m-body>*{grid-column:2}#m-body>.d-link,#m-body>.d-retired{justify-self:start}#m-body>.d-title,#m-body>.d-tags{grid-column:1/-1}#m-body>.d-img{grid-column:1;grid-row:3 / span 6;align-self:start;position:sticky;top:0}#m-body .d-img img{max-height:calc(100vh - 240px);max-width:100%;width:auto;height:auto;object-fit:contain}@media(max-width:1000px){#m-body{display:block}#m-body .d-img{position:static}}
+@media(max-width:1100px){.feat{grid-template-columns:1fr;padding:28px}.hero h1{font-size:44px}}
+@media(max-width:860px){#modal{left:0}body{display:block;font-size:16px}.side{width:100%;height:auto;position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;padding:10px 14px;gap:10px;overflow-x:auto}.side img.logo{height:34px;margin:0}.side .who,.side .foot,.side .sp{display:none}.side nav{display:flex;gap:4px}.side nav a.nv{white-space:nowrap;font-size:15px;padding:8px 12px;margin:0}.side nav a.nv .ct{display:none}main{padding:0 18px 30px}.hero h1{font-size:34px}.hero p{font-size:17px}.feat h2{font-size:28px}.m-box{padding:30px 22px}.d-cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<aside class="side"><img class="logo" src="logo.png" alt="NeHe"><div class="who"><b>Jeff Molofee</b><br>Programmer, father, Apple fan.</div><nav id="nav"></nav><div class="sp"></div><div class="foot" id="foot"></div></aside>
+<main><div class="inner">
+ <div class="home"><section class="hero"><h1>I build <em>local AI</em> tools, Windows apps and retro-computing utilities.</h1><p>Everything here runs on your own PC. Browse everything I've built from the categories on the left. Creator of the NeHe OpenGL tutorials (nehe.gamedev.net).</p></section>
+ <section class="feat" id="feat"></section><a class="cue" href="#ai">Browse my projects &darr;</a></div>
+ <div id="cats"></div>
 
-.container.wide { max-width: 1280px; }
-.project-layout { display: flex; gap: 26px; align-items: flex-start; margin-bottom: 50px; }
-
-.project-sidebar {
-	flex: 0 0 230px;
-	border: 1px solid var(--card-border);
-	border-radius: 0;
-	background: var(--card-bg);
-	padding: 6px;
-	position: sticky;
-	top: 16px;
-	align-self: flex-start;
-}
-
-.section-item {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 8px;
-	width: 100%;
-	text-align: left;
-	background: transparent;
-	border: none;
-	border-bottom: 1px solid #eee;
-	border-radius: 0;
-	padding: 13px 12px;
-	cursor: pointer;
-	font-family: var(--serif);
-	font-size: 14px;
-	font-weight: 700;
-	color: var(--muted);
-}
-.section-item:last-child { border-bottom: none; }
-.section-item:hover { background: #f2f2f2; }
-.section-item.active { background: var(--heading); color: #ffffff; }
-.section-count { font-size: 11px; font-weight: 400; color: #9a9a9a; }
-.section-item.active .section-count { color: #c9c9c9; }
-
-.project-detail {
-	flex: 1;
-	min-width: 0;
-	background: var(--card-bg);
-	border: 1px solid var(--card-border);
-	border-radius: 0;
-	position: relative;
-	overflow: hidden;
-}
-
-.detail-viewport { padding: 34px 92px 38px; transition: min-height 0.3s ease; }
-
-.detail-inner {
-	transform: translateX(0);
-	opacity: 1;
-}
-
-.carousel-arrow {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	width: 76px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background: transparent;
-	border: none;
-	cursor: pointer;
-	font-size: 34px;
-	line-height: 1;
-	color: rgba(10,10,10,0.14);
-	z-index: 5;
-	transition: color 0.2s ease, background 0.2s ease;
-	font-family: var(--serif);
-	user-select: none;
-}
-.carousel-arrow:hover { color: rgba(10,10,10,0.6); background: rgba(0,0,0,0.035); }
-.carousel-arrow.prev { left: 0; }
-.carousel-arrow.next { right: 0; }
-.carousel-dots { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
-.carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: #d8d8d8; border: 1px solid #bbb; padding: 0; cursor: pointer; }
-.carousel-dot.active { background: var(--heading); border-color: var(--heading); }
-.project-detail h1 { font-size: 32px; font-weight: 700; }
-.detail-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.detail-tag {
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 1px;
-	padding: 3px 11px;
-	border-radius: 0;
-	border: 1px solid var(--heading);
-	background: transparent;
-	color: var(--heading);
-	text-transform: uppercase;
-	font-family: Georgia, serif;
-}
-
-/* Polaroid-framed photo, full color, straight (no tilt, no hover effect) */
-.detail-img-box {
-	width: 100%;
-	max-height: 480px;
-	background: #ffffff;
-	border: 1px solid #ddd;
-	border-radius: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
-	margin: 6px 0 26px;
-	padding: 14px 14px 30px;
-	box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.detail-img-box img {
-	max-width: 100%;
-	max-height: 400px;
-	object-fit: contain;
-	display: block;
-}
-.project-detail .project-description { max-width: 780px; margin-bottom: 20px; font-size: 16px; line-height: 1.7; }
-.detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
-.project-detail .project-link {
-	margin-top: 20px;
-	border-radius: 0;
-	border: 1px solid var(--heading);
-	color: var(--heading);
-	background: transparent;
-	font-family: var(--serif);
-}
-.project-detail .project-link:hover { background: var(--heading); border-color: var(--heading); color: #fff; }
-
-@media (max-width: 860px) {
-	.project-layout { flex-direction: column; }
-	.project-sidebar { width: 100%; flex: 1 1 auto; position: static; }
-	.detail-viewport { padding: 24px 52px; }
-	.carousel-arrow { width: 44px; font-size: 26px; }
-}
-</style>
-</head>
-<body>
-<div class="master">
-    <div class="container wide">
-
-        <div class="site-header">
-            <img src="logo.png" class="noborder" alt="NeHe Logo" />
-        </div>
-
-        <div class="project-layout">
-            <div class="project-sidebar" id="sidebar"></div>
-            <div class="project-detail">
-                <button class="carousel-arrow prev" id="prevArrow" aria-label="Previous app">&#10094;</button>
-                <div class="detail-viewport">
-                    <div class="detail-inner" id="detail-inner"></div>
-                    <div class="carousel-dots" id="dots"></div>
-                </div>
-                <button class="carousel-arrow next" id="nextArrow" aria-label="Next app">&#10095;</button>
-            </div>
-        </div>
-
-    </div><!-- /container -->
-
-    <div class="footer">
-      <div class="footer-inner">
-        <div class="footer-col">
-            <h2>About</h2>
-            Programmer, Father, Apple Fan<br>
-            Used to run <a href="http://nehe.gamedev.net">nehe.gamedev.net</a>
-        </div>
-        <div class="footer-col">
-            <h2>Contact</h2>
-            <a href="https://www.linkedin.com/in/jmolofee/">LinkedIn</a><br>
-            <a href="https://github.com/NeHeGL">GitHub</a><br>
-            <a href="https://twitter.com/NeHe">Twitter</a>
-        </div>
-        <div class="footer-col">
-            <h2>Misc</h2>
-            <b>iOS Apps</b> are no longer available<br>
-            Thank you for visiting my site!
-        </div>
-        <div class="footer-col footer-logo">
-            <img src="apple.png" class="noborder" alt="Apple logo" /><br><br>
-            <b>2014 - 2026 Jeff Molofee</b>
-        </div>
-      </div><!-- /footer-inner -->
-    </div>
-
-</div>
-
-<script src="js/projects-data.js"></script>
+</div></main>
+<div id="modal" role="dialog" aria-modal="true"><div class="m-box"><button class="m-close" aria-label="Close">&times;</button><div id="m-body"></div></div></div>
+<script src="js/projects-data.js"></script><script src="js/common.js"></script>
 <script>
-function tagsHtml(tags) {
-	return tags.map(function (t) { return '<span class="detail-tag">' + t + '</span>'; }).join('');
-}
-function featuresHtml(features) {
-	return features.map(function (group) {
-		return '<div><div class="features-label">' + group.label + '</div><ul>' +
-			group.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') +
-			'</ul></div>';
-	}).join('');
-}
-function pressHtml(p) {
-	if (!p) return '';
-	return '<div class="press-quotes" style="margin-top:16px;">' +
-		p.map(function (q) { return q.source + ' &mdash; ' + q.html; }).join('<br>') +
-		'</div>';
-}
-var sections = {};
-var order = [];
-PROJECTS.forEach(function (p) {
-	if (!sections[p.section]) { sections[p.section] = []; order.push(p.section); }
-	sections[p.section].push(p);
-});
-
-if (sections['Windows Apps']) {
-	sections['Windows Apps'].sort(function (a, b) {
-		return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
-	});
-}
-
-var activeSectionName = order[0];
-var activeProjectId = sections[activeSectionName][0].id;
-var animating = false;
-
-function renderSidebar() {
-	var navHtml = order.map(function (sectionName) {
-		var cls = 'section-item' + (sectionName === activeSectionName ? ' active' : '');
-		return '<button class="' + cls + '" data-section="' + sectionName + '">' +
-			'<span>' + sectionName + '</span>' +
-			'<span class="section-count">' + sections[sectionName].length + '</span>' +
-		'</button>';
-	}).join('');
-	document.getElementById('sidebar').innerHTML = navHtml;
-
-	document.querySelectorAll('.section-item').forEach(function (btn) {
-		btn.addEventListener('click', function () {
-			var sectionName = btn.getAttribute('data-section');
-			if (sectionName === activeSectionName) return;
-			activeSectionName = sectionName;
-			activeProjectId = sections[sectionName][0].id;
-			document.querySelectorAll('.section-item').forEach(function (b) { b.classList.remove('active'); });
-			btn.classList.add('active');
-			crossfadeTo(sections[sectionName][0]);
-			if (window.innerWidth <= 860) {
-				document.querySelector('.project-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
-			}
-		});
-	});
-}
-
-function detailHtml(p) {
-	return '' +
-		'<h1>' + p.title + '</h1>' +
-		'<div class="detail-meta">' + tagsHtml(p.tags) + '</div>' +
-		'<div class="detail-img-box"><img src="' + p.image + '" alt="' + p.title + '" /></div>' +
-		'<p class="project-description">' + p.description + '</p>' +
-		'<div class="detail-cols">' + featuresHtml(p.features) + '</div>' +
-		(p.link ? '<a class="project-link" href="' + p.link + '">View Source on GitHub</a>' : '') +
-		pressHtml(p.pressQuotes);
-}
-
-function renderDots() {
-	var list = sections[activeSectionName];
-	document.getElementById('dots').innerHTML = list.length <= 1 ? '' : list.map(function (p) {
-		var cls = 'carousel-dot' + (p.id === activeProjectId ? ' active' : '');
-		return '<button class="' + cls + '" data-id="' + p.id + '" aria-label="' + p.title + '"></button>';
-	}).join('');
-	document.querySelectorAll('.carousel-dot').forEach(function (dot) {
-		dot.addEventListener('click', function () {
-			var list = sections[activeSectionName];
-			var targetId = dot.getAttribute('data-id');
-			var fromIdx = list.findIndex(function (p) { return p.id === activeProjectId; });
-			var toIdx = list.findIndex(function (p) { return p.id === targetId; });
-			if (toIdx === fromIdx) return;
-			slideTo(toIdx > fromIdx ? 1 : -1);
-		});
-	});
-}
-
-var heightMeasurer = null;
-function measuredHeightFor(p) {
-	if (!heightMeasurer) {
-		heightMeasurer = document.createElement('div');
-		heightMeasurer.style.position = 'absolute';
-		heightMeasurer.style.visibility = 'hidden';
-		heightMeasurer.style.pointerEvents = 'none';
-		heightMeasurer.style.left = '-9999px';
-		heightMeasurer.className = 'detail-inner';
-		document.body.appendChild(heightMeasurer);
-	}
-	heightMeasurer.style.width = document.querySelector('.detail-viewport').clientWidth + 'px';
-	heightMeasurer.innerHTML = detailHtml(p);
-	return heightMeasurer.scrollHeight;
-}
-
-/* Each project gets its OWN natural height (not one size fixed to the
-   tallest project) -- min-height animates smoothly via the CSS
-   transition above, so switching between a short and a long entry
-   eases the panel to the right size instead of jumping or leaving a
-   huge dead-space gap that pushes the footer down. */
-function renderDetail(p) {
-	document.getElementById('detail-inner').innerHTML = detailHtml(p);
-	renderDots();
-	var viewport = document.querySelector('.detail-viewport');
-	viewport.style.minHeight = (measuredHeightFor(p) + 34) + 'px';
-}
-
-/* Directional slide -- current content exits toward the direction of
-   travel while fading, then the new project's content enters from the
-   opposite edge and eases into the center. */
-function slideTo(direction) {
-	if (animating) return;
-	var list = sections[activeSectionName];
-	var idx = list.findIndex(function (p) { return p.id === activeProjectId; });
-	var nextIdx = (idx + direction + list.length) % list.length;
-	var project = list[nextIdx];
-	animating = true;
-
-	var inner = document.getElementById('detail-inner');
-	inner.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
-	inner.style.transform = 'translateX(' + (direction > 0 ? '-46px' : '46px') + ')';
-	inner.style.opacity = '0';
-
-	setTimeout(function () {
-		activeProjectId = project.id;
-		renderDetail(project);
-		inner.style.transition = 'none';
-		inner.style.transform = 'translateX(' + (direction > 0 ? '46px' : '-46px') + ')';
-		// eslint-disable-next-line no-unused-expressions
-		inner.offsetHeight; /* force reflow so the snap above isn't animated */
-		inner.style.transition = 'transform 0.34s cubic-bezier(.22,.61,.36,1), opacity 0.34s ease';
-		inner.style.transform = 'translateX(0)';
-		inner.style.opacity = '1';
-		setTimeout(function () { animating = false; }, 340);
-	}, 220);
-}
-
-/* Plain crossfade for switching sections -- there's no natural left/right
-   relationship between unrelated categories, so no directional slide. */
-function crossfadeTo(project) {
-	if (animating) return;
-	animating = true;
-	var inner = document.getElementById('detail-inner');
-	inner.style.transition = 'opacity 0.18s ease';
-	inner.style.opacity = '0';
-	setTimeout(function () {
-		renderDetail(project);
-		inner.style.transition = 'none';
-		inner.offsetHeight;
-		inner.style.transition = 'opacity 0.3s ease';
-		inner.style.opacity = '1';
-		setTimeout(function () { animating = false; }, 300);
-	}, 180);
-}
-
-document.getElementById('prevArrow').addEventListener('click', function () { slideTo(-1); });
-document.getElementById('nextArrow').addEventListener('click', function () { slideTo(1); });
-document.addEventListener('keydown', function (e) {
-	if (e.key === 'ArrowLeft') slideTo(-1);
-	else if (e.key === 'ArrowRight') slideTo(1);
-});
-
-var resizeTimer;
-window.addEventListener('resize', function () {
-	clearTimeout(resizeTimer);
-	resizeTimer = setTimeout(function () {
-		var current = PROJECTS.filter(function (p) { return p.id === activeProjectId; })[0];
-		document.querySelector('.detail-viewport').style.minHeight = (measuredHeightFor(current) + 34) + 'px';
-	}, 200);
-});
-
-renderSidebar();
-renderDetail(sections[activeSectionName][0]);
-</script>
-</body>
-</html>
+var f=BY_ID['txt2img'];
+document.getElementById('feat').innerHTML='<div><span class="eyebrow">Latest &middot; Featured</span><h2>TXT2IMG: two AI image models in one simple Windows app</h2><p>'+f.description+'</p><div class="tags">'+tagsHtml(f.tags)+'</div><div class="btns"><a class="btn main" href="https://github.com/NeHeGL/TXT2IMG/releases/latest" data-repo="NeHeGL/TXT2IMG" onclick="return dlLatest(this)">Download</a><button class="btn ghost" onclick="openProject(\'txt2img\')">Details</button><a class="btn ghost" href="'+f.link+'" target="_blank" rel="noopener">Source</a></div></div><div class="shot"><img src="'+f.image+'" alt="TXT2IMG screenshot"></div>';
+document.getElementById('nav').innerHTML='<a class="nv" href="#home" data-k="home"><span>Home</span></a>'+CATEGORIES.map(function(c){return '<a class="nv" href="#'+c.key+'" data-k="'+c.key+'"><span>'+c.label+(c.key==='ai'?'<span class="new">NEW</span>':'')+'</span><span class="ct">'+c.projects.length+'</span></a>'}).join('');
+function nextLink(k){var i=CATEGORIES.findIndex(function(c){return c.key===k}),n=CATEGORIES[i+1];return n?'<a class="next" data-go="'+n.key+'">'+n.label+' &darr;</a>':'<a class="next" data-go="home">Back to top &uarr;</a>'}
+document.getElementById('cats').innerHTML=CATEGORIES.map(function(c){
+ return '<section class="cat" id="'+c.key+'"><div class="sh"><h2>'+c.label+'</h2><span class="n">'+c.projects.length+' projects</span><p>'+c.blurb+'</p></div><div class="grid">'+
+ c.projects.map(function(p){return '<button class="card" onclick="openProject(\''+p.id+'\')"><div class="ph"><img src="'+p.image+'" alt="" loading="lazy"></div><div class="cb"><div class="meta">'+p.tags.slice(0,3).join(' &middot; ')+'</div><h3>'+p.title+'</h3><p>'+oneLiner(p,130)+'</p><div class="more">Details &rarr;</div></div></button>'}).join('')+'</div>'+(c.key==='ios'?'<div class="endnote">'+FOOTER.note+'</div>':'')+nextLink(c.key)+'</section>';
+}).join('');
+document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash; 2026 Jeff Molofee';
+initModal();
+var links=[].slice.call(document.querySelectorAll('.side nav a.nv'));
+var secs=CATEGORIES.map(function(c){return document.getElementById(c.key)});
+document.querySelector('.cue').addEventListener('click',function(e){e.preventDefault();go('ai',true)});
+[].forEach.call(document.querySelectorAll('.next'),function(a){a.addEventListener('click',function(){go(a.getAttribute('data-go'),true)})});
+function spy(){var y=window.scrollY+window.innerHeight/2,k='home';secs.forEach(function(e){if(e.offsetTop+e.offsetParent.offsetTop<=y)k=e.id});
+ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===k)})}
+function go(k,smooth){var t=(k==='home'||!document.getElementById(k))?0:document.getElementById(k).getBoundingClientRect().top+window.scrollY;window.scrollTo({top:t,behavior:smooth?'smooth':'auto'})}
+links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();closeProject();var k=a.getAttribute('data-k');history.replaceState(null,'','#'+k);go(k,true)})});
+window.addEventListener('scroll',spy);
+links.forEach(function(a){a.addEventListener('click',function(){closeProject()})});
+document.querySelector('.side img.logo').style.cursor='pointer';document.querySelector('.side img.logo').addEventListener('click',function(){closeProject();history.replaceState(null,'','#home');go('home',true)});
+spy();if(location.hash&&location.hash!=='#home')setTimeout(function(){go(location.hash.slice(1),false)},50);
+</script></body></html>
