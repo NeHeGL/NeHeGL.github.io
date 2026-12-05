@@ -4,12 +4,12 @@
 <meta name="apple-itunes-app" content="app-id=913831902">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
-:root{--bg:#0d0b14;--panel:#17141f;--card:#1b1826;--line:#2f2a44;--text:#f2f0f9;--muted:#b4afc8;--a:#a78bfa;--b:#f472b6;--side:290px}
+:root{--bg:#0d0b14;--card:#1b1826;--line:#2f2a44;--text:#f2f0f9;--muted:#b4afc8;--a:#a78bfa;--b:#f472b6;--side:290px}
 body{background:radial-gradient(1000px 600px at 20% -5%,#2c1b5a 0%,transparent 60%),radial-gradient(900px 600px at 100% 12%,#3b1742 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--text);font:17px/1.65 'Segoe UI',system-ui,sans-serif;display:flex;min-height:100vh}
 a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
 /* sidebar */
 .side{width:var(--side);flex:0 0 var(--side);height:100vh;position:sticky;top:0;padding:30px 22px 24px;background:rgba(10,8,16,.82);border-right:1px solid var(--line);display:flex;flex-direction:column;backdrop-filter:blur(8px)}
-.side img.logo{height:52px;align-self:flex-start;margin:0 10px 8px}
+.side img.logo{cursor:pointer;height:52px;align-self:flex-start;margin:0 10px 8px}
 .side .who{color:var(--muted);font-size:15px;margin:0 10px 30px;line-height:1.5}.side .who b{color:#fff;font-weight:600}
 .side nav a.nv{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:17px;padding:13px 14px;border-radius:11px;margin-bottom:4px;transition:.15s}
 .side nav a.nv:hover{background:#171325;color:#fff;text-decoration:none}
@@ -38,7 +38,7 @@ main{flex:1;min-width:0;padding:0 44px}
 .btn.ghost{background:transparent;border-color:#52476f;color:#e6e0f7}.btn.ghost:hover{background:#221d36;text-decoration:none}
 .shot{border-radius:16px;border:1px solid var(--line);background:#07050d;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.5)}.shot img{width:100%;display:block;border-radius:9px}
 /* sections */
-section.cat{padding:56px 0 30px;min-height:100vh;display:flex;flex-direction:column;scroll-snap-align:start}.home{scroll-snap-align:start}.next{align-self:center;margin-top:auto;padding-top:34px;color:var(--muted);font-size:15px;letter-spacing:.5px;text-decoration:none;animation:bob 2s ease-in-out infinite;cursor:pointer}.next:hover{color:#fff}.home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}.cue{align-self:center;margin-top:34px;color:var(--muted);font-size:15px;letter-spacing:.5px;text-decoration:none;animation:bob 2s ease-in-out infinite}.cue:hover{color:#fff}@keyframes bob{50%{transform:translateY(6px)}}.hero,.feat{animation:fadeup .35s ease}.gone{display:none!important}.endnote{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 8px;color:var(--muted);font-size:16px}@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section.cat{padding:56px 0 30px;min-height:100vh;display:flex;flex-direction:column;scroll-snap-align:start}.next{align-self:center;margin-top:auto;padding-top:34px;color:var(--muted);font-size:15px;letter-spacing:.5px;text-decoration:none;animation:bob 2s ease-in-out infinite;cursor:pointer}.next:hover{color:#fff}.home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:30px;scroll-snap-align:start}.home .next{margin-top:34px;padding-top:0}@keyframes bob{50%{transform:translateY(6px)}}.endnote{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 8px;color:var(--muted);font-size:16px}
 .sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
 .sh h2{font-size:34px;letter-spacing:-.4px}.sh .n{color:var(--muted);font-size:16px}.sh p{flex-basis:100%;color:var(--muted);font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
@@ -52,30 +52,27 @@ section.cat{padding:56px 0 30px;min-height:100vh;display:flex;flex-direction:col
 .card .meta{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--a)}
 .card p{color:var(--muted);font-size:16px;line-height:1.55;flex:1}
 .card .more{color:var(--b);font-weight:600;font-size:15px;margin-top:6px}
-footer.f{margin-top:60px;border-top:1px solid var(--line);padding:30px 0 10px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 /* drawer */
 #modal{position:fixed;top:0;right:0;bottom:0;left:var(--side);background:rgba(6,3,14,.45);display:flex;justify-content:flex-end;z-index:50;opacity:0;visibility:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .35s ease,visibility 0s linear .4s}#modal.open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
 .m-box{position:relative;background:#16131f;border-left:1px solid var(--line);width:100%;height:100%;overflow:auto;padding:44px 56px 60px;transform:translateX(100%);transition:transform .42s cubic-bezier(.22,.61,.36,1);box-shadow:-24px 0 60px rgba(0,0,0,.5)}#modal.open .m-box{transform:none}
-
 .m-close{position:absolute;top:16px;right:18px;background:#221e33;border:1px solid var(--line);color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%;cursor:pointer}
 .d-title{font-size:40px;margin:4px 48px 12px 0;letter-spacing:-.4px}.d-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .d-tag{font-size:12.5px;color:#e2d9ff;background:#251f3b;border:1px solid #43395f;border-radius:999px;padding:2px 12px}
-.d-img{background:#07050d;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:22px;text-align:center}.d-img img{max-width:100%;max-height:440px;object-fit:contain;border-radius:8px}
+.d-img{background:#07050d;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:22px;text-align:center}.d-img img{border-radius:8px}
 .d-desc{color:#c9c4dc;font-size:17px;margin-bottom:22px}.d-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
 .d-label{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--a);margin:6px 0 6px}
 .d-cols ul{list-style:none}.d-cols li{color:#bcb6d2;font-size:16px;padding:3px 0 3px 18px;position:relative}.d-cols li:before{content:'';position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:linear-gradient(90deg,var(--a),var(--b))}
-.d-link,.d-retired{display:inline-block;margin-top:26px;padding:13px 26px;border-radius:11px;font-weight:700;font-size:16px}.d-link{background:linear-gradient(90deg,var(--a),var(--b));color:#15101f}.d-link:hover{text-decoration:none;filter:brightness(1.08)}.d-retired{border:1px solid var(--line);color:var(--muted)}
-.d-press{color:var(--muted);font-size:14px;margin-top:18px}body.noscroll{overflow:hidden}#m-body>.d-btns{justify-self:start;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:26px;min-width:290px}.d-btns .d-link{text-align:center}.d-btns .d-link{margin-top:0}.d-btns .d-link:not(.d-dl){background:transparent;color:#fff;border:1px solid var(--line)}.d-btns .d-link:not(.d-dl):hover{border-color:var(--a)}
-/*drawer grid*/#m-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px;align-content:start;max-width:1500px;margin:0 auto}#m-body>*{grid-column:2}#m-body>.d-link,#m-body>.d-retired{justify-self:start}#m-body>.d-title,#m-body>.d-tags{grid-column:1/-1}#m-body>.d-img{grid-column:1;grid-row:3 / span 6;align-self:start;position:sticky;top:0}#m-body .d-img img{max-height:calc(100vh - 240px);max-width:100%;width:auto;height:auto;object-fit:contain}@media(max-width:1000px){#m-body{display:block}#m-body .d-img{position:static}}
+.d-link,.d-retired{display:inline-block;padding:13px 26px;border-radius:11px;font-weight:700;font-size:16px}.d-link{background:linear-gradient(90deg,var(--a),var(--b));color:#15101f}.d-link:hover{text-decoration:none;filter:brightness(1.08)}.d-retired{border:1px solid var(--line);color:var(--muted)}
+.d-press{color:var(--muted);font-size:14px;margin-top:18px}body.noscroll{overflow:hidden}#m-body>.d-btns{justify-self:start;display:flex;flex-direction:column;gap:12px;margin-top:26px;min-width:290px}.d-btns .d-link{text-align:center}.d-btns .d-link:not(.d-dl){background:transparent;color:#fff;border:1px solid var(--line)}.d-btns .d-link:not(.d-dl):hover{border-color:var(--a)}
+/* drawer layout */#m-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px;align-content:start;max-width:1500px;margin:0 auto}#m-body>*{grid-column:2}#m-body>.d-retired{justify-self:start;margin-top:26px}#m-body>.d-title,#m-body>.d-tags{grid-column:1/-1}#m-body>.d-img{grid-column:1;grid-row:3 / span 6;align-self:start;position:sticky;top:0}#m-body .d-img img{max-height:calc(100vh - 240px);max-width:100%;width:auto;height:auto;object-fit:contain}@media(max-width:1000px){#m-body{display:block}#m-body .d-img{position:static}}
 @media(max-width:1100px){.feat{grid-template-columns:1fr;padding:28px}.hero h1{font-size:44px}}
 @media(max-width:860px){#modal{left:0}body{display:block;font-size:16px}.side{width:100%;height:auto;position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;padding:10px 14px;gap:10px;overflow-x:auto}.side img.logo{height:34px;margin:0}.side .who,.side .foot,.side .sp{display:none}.side nav{display:flex;gap:4px}.side nav a.nv{white-space:nowrap;font-size:15px;padding:8px 12px;margin:0}.side nav a.nv .ct{display:none}main{padding:0 18px 30px}.hero h1{font-size:34px}.hero p{font-size:17px}.feat h2{font-size:28px}.m-box{padding:30px 22px}.d-cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <aside class="side"><img class="logo" src="logo.png" alt="NeHe"><div class="who"><b>Jeff Molofee</b><br>Programmer, father, Apple fan.</div><nav id="nav"></nav><div class="sp"></div><div class="foot" id="foot"></div></aside>
 <main><div class="inner">
  <div class="home"><section class="hero"><h1>I build <em>local AI</em> tools, Windows apps and retro-computing utilities.</h1><p>Everything here runs on your own PC. Browse everything I've built from the categories on the left. Creator of the NeHe OpenGL tutorials (nehe.gamedev.net).</p></section>
- <section class="feat" id="feat"></section><a class="cue" href="#ai">Browse my projects &darr;</a></div>
+ <section class="feat" id="feat"></section><a class="next" data-go="ai">Browse my projects &darr;</a></div>
  <div id="cats"></div>
-
 </div></main>
 <div id="modal" role="dialog" aria-modal="true"><div class="m-box"><button class="m-close" aria-label="Close">&times;</button><div id="m-body"></div></div></div>
 <script src="js/projects-data.js"></script><script src="js/common.js"></script>
@@ -92,14 +89,12 @@ document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash;
 initModal();
 var links=[].slice.call(document.querySelectorAll('.side nav a.nv'));
 var secs=CATEGORIES.map(function(c){return document.getElementById(c.key)});
-document.querySelector('.cue').addEventListener('click',function(e){e.preventDefault();go('ai',true)});
 [].forEach.call(document.querySelectorAll('.next'),function(a){a.addEventListener('click',function(){go(a.getAttribute('data-go'),true)})});
 function spy(){var y=window.scrollY+window.innerHeight/2,k='home';secs.forEach(function(e){if(e.offsetTop+e.offsetParent.offsetTop<=y)k=e.id});
  links.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===k)})}
 function go(k,smooth){var t=(k==='home'||!document.getElementById(k))?0:document.getElementById(k).getBoundingClientRect().top+window.scrollY;window.scrollTo({top:t,behavior:smooth?'smooth':'auto'})}
 links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();closeProject();var k=a.getAttribute('data-k');history.replaceState(null,'','#'+k);go(k,true)})});
 window.addEventListener('scroll',spy);
-links.forEach(function(a){a.addEventListener('click',function(){closeProject()})});
-document.querySelector('.side img.logo').style.cursor='pointer';document.querySelector('.side img.logo').addEventListener('click',function(){closeProject();history.replaceState(null,'','#home');go('home',true)});
+document.querySelector('.side img.logo').addEventListener('click',function(){closeProject();history.replaceState(null,'','#home');go('home',true)});
 spy();if(location.hash&&location.hash!=='#home')setTimeout(function(){go(location.hash.slice(1),false)},50);
 </script></body></html>
