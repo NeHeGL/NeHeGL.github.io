@@ -145,6 +145,28 @@ var PROJECTS = [
 	},
 
 	{
+		id: "gguf-to-ollama",
+		section: "AI & Machine Learning",
+		title: "GGUF to Ollama",
+		tags: ["Python", "Ollama", "Hugging Face", "Portable"],
+		image: "gguf-to-ollama.jpg",
+		description: "Turn any GGUF model into an Ollama model. Drop a model folder on the window, check the details, and click Convert. Split models are merged for you, models can be pulled straight from Hugging Face, and the bit depth can be shrunk with a clear before-and-after comparison.",
+		features: [
+			{ label: "Import", items: [
+				"Merges split GGUF files, which ollama pull can&rsquo;t do",
+				"Pull from Hugging Face with user/repo:quant",
+				"Copies the chat template from a matching installed model"
+			]},
+			{ label: "Shrink &amp; name", items: [
+				"Reads the real quant from the file header, not the file name",
+				"Optionally go smaller: Q8_0 down to Q3_K_M, never up",
+				"Single portable .exe &mdash; shows the destination before it starts"
+			]}
+		],
+		link: "https://github.com/NeHeGL/GGUF-to-Ollama"
+	},
+
+	{
 		id: "dmg-converter",
 		section: "Apple",
 		title: "Dmg Converter",

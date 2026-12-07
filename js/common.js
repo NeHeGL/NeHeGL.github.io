@@ -2,7 +2,7 @@
 var CATEGORIES = [
 	{ key: 'ai', label: 'AI & Machine Learning',
 	  blurb: 'Local-first AI: image generation, voice, model training and computer vision that run on your own PC.',
-	  ids: ['txt2img', 'ai-avatar-studio', 'llm-training-studio', 'generate-3d-face-mesh', 'camera-effects'] },
+	  ids: ['txt2img', 'ai-avatar-studio', 'llm-training-studio', 'generate-3d-face-mesh', 'camera-effects', 'gguf-to-ollama'] },
 	{ key: 'windows', label: 'Windows Apps',
 	  blurb: 'Desktop utilities for Windows.',
 	  ids: ['audio-capture', 'germguardian', 'network-scanner', 'x670e-e'] },
