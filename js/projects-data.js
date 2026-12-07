@@ -150,7 +150,7 @@ var PROJECTS = [
 		title: "GGUF to Ollama",
 		tags: ["Python", "Ollama", "Hugging Face", "Portable"],
 		image: "gguf-to-ollama.jpg",
-		description: "Turn any GGUF model into an Ollama model. Drop a model folder on the window, check the details, and click Convert. Split models are merged for you, models can be pulled straight from Hugging Face, and the bit depth can be shrunk with a clear before-and-after comparison.",
+		description: "Convert any GGUF model into an Ollama model, and re-quantize it to a smaller size if you like. Drop a model folder on the window, check the details, and click Convert. Split models are merged for you, models can be pulled straight from Hugging Face, and the bit depth can be shrunk with a clear before-and-after comparison.",
 		features: [
 			{ label: "Import", items: [
 				"Merges split GGUF files, which ollama pull can&rsquo;t do",
