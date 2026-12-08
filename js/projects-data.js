@@ -6,7 +6,7 @@ var PROJECTS = [
 		id: "network-scanner",
 		section: "Windows Apps",
 		title: "Network Scanner",
-		tags: ["C#", "WPF", ".NET 9", "Portable"],
+		tags: ["C#", "WPF", ".NET 10", "Portable"],
 		image: "network-scanner.jpg",
 		description: "See every device on your home network and finally know what it is. Scans your subnet, works out each device&rsquo;s maker, name and open ports, and lets you label it with an owner, a location and a name you&rsquo;ll recognise. Labels follow the device by MAC address even when its IP changes, and you&rsquo;re warned when a known device turns up with a different MAC.",
 		features: [
@@ -305,8 +305,8 @@ var PROJECTS = [
 		description: "Convert GFA-BASIC tokenized .gfa source files back into readable .lst listings — on Windows, with no dependencies and no installer required. Browse for a .gfa file and convert it in one click.",
 		features: [
 			{ label: "Supported", items: [
-				"GFA-BASIC 3.0 through 3.78+ tokenized .gfa source",
-				"Detects GFA-Basic Editor version when available",
+				"GFA-BASIC 3.5x / 3.60TT E and GBE 3.78 .gfa files",
+				"Listings match the real editors&rsquo; own exports, line for line",
 				"Reconstructs indentation, comments &amp; control flow"
 			]},
 			{ label: "Distribution", items: [
@@ -327,9 +327,10 @@ var PROJECTS = [
 		description: "Convert readable GFA-BASIC .lst source listings into tokenized .gfa files the Atari ST GFA-BASIC editor can load and compile — on Windows, with no dependencies and no installer required. Browse for a .lst file and convert it in one click.",
 		features: [
 			{ label: "Supported", items: [
-				"Scalar assignment, IF/ENDIF, FOR/NEXT",
-				"PROCEDURE / FUNCTION declarations &amp; RETURN",
-				"Comments, labels &amp; string/number literals"
+				"GFA-BASIC 3.5x / 3.60TT E and GBE 3.78, chosen per file",
+				"Every statement keyword tokenized exactly as the real editors do",
+				"Output matches the 3.60TT E editor&rsquo;s own saves for 1,258 real programs",
+				"Lines the editor can&rsquo;t tokenize can be kept as comments"
 			]},
 			{ label: "Distribution", items: [
 				"Single portable .exe",
