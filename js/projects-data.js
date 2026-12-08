@@ -212,7 +212,7 @@ var PROJECTS = [
 		title: "Frogs and Flies",
 		tags: ["Python", "Pygame", "Atari 2600", "2-Player"],
 		image: "frogs-and-flies.jpg",
-		description: "A faithful Python/pygame reimplementation of the classic Frogs and Flies (Activision, 1982) for the Atari 2600. Two frogs compete to catch the most flies using their tongues. Jump between lily pads, avoid the pond, and out-eat your opponent!",
+		description: "A faithful Python/pygame reimplementation of the classic Frogs and Flies (Mattel Electronics, M Network label, 1982) for the Atari 2600. Two frogs compete to catch the most flies using their tongues. Jump between lily pads, avoid the pond, and out-eat your opponent!",
 		features: [
 			{ label: "Gameplay", items: [
 				"2-player local versus",
