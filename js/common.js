@@ -99,5 +99,5 @@ var FOOTER = {
 	note: 'iOS apps are no longer available. Thank you for visiting my site!'
 };
 function footerLinksHtml(sep) {
-	return FOOTER.links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + '</a>'; }).join(sep === undefined ? ' &middot; ' : sep);
+	return FOOTER.links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener noreferrer">' + l[0] + '</a>'; }).join(sep === undefined ? ' &middot; ' : sep);
 }
