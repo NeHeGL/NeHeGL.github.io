@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud — Jeff Molofee</title><link rel="stylesheet" href="page.css"></head><body>
+<aside class="side"><img class="logo" src="logo.png" alt="NeHe" onclick="location.href='index.html'"><div class="who"><b>Jeff Molofee</b><br>Programmer, father, Apple fan.</div><nav id="nav"></nav><div class="sp"></div><div class="foot" id="foot"></div></aside>
+<main><div class="inner"><div class="pg">
+<section class="cs" id="skills">
+<h1>Cloud <em>engineering</em></h1>
+<p class="lead">Identity, access and multi-account AWS are the core of what I know. Here is what I've worked with and how deep I go.</p>
+<h2>Skills</h2>
+<div class="boxes">
+<div class="box"><span class="lv">Expert</span><h3>Identity and access</h3><p>Okta (SSO with SAML 2.0 and OIDC, MFA, access requests, policies), Active Directory run for Okta, AWS IAM and Identity Center, break-glass access design. Supported a migration to Entra ID.</p></div>
+<div class="box"><span class="lv">Expert</span><h3>AWS</h3><p>Multi-account setup and governance with Organizations, new-account bootstrapping (MFA, IAM roles, SSO), billing consolidation, and CloudFormation and StackSets.</p></div>
+<div class="box"><span class="lv">Strong</span><h3>Logging and monitoring</h3><p>Splunk design and operation, alerting and on-call tooling, Datadog.</p></div>
+<div class="box"><span class="lv">Expert</span><h3>Cost management</h3><p>CloudHealth (chosen over Cloudability), Reserved Instance purchasing, usage analysis and rightsizing, tagging policy and Cloud Custodian.</p></div>
+<div class="box"><span class="lv">Strong</span><h3>Secrets and security</h3><p>Secrets management with 1Password, cloud security posture tooling, hardening such as IMDSv2.</p></div>
+<div class="box"><span class="lv">Working knowledge</span><h3>Google Cloud</h3><p>Patterns carried over from AWS. Kubernetes is coursework only.</p></div>
+</div>
+<a class="nx2" data-go="tools">Tools &darr;</a>
+</section>
+<section class="cs" id="tools">
+<h2>Tools I've used and supported</h2>
+<div class="tg"><b>Identity and access</b><div class="chips"><span class="tag">Okta</span><span class="tag">Active Directory</span><span class="tag">AWS IAM Identity Center</span><span class="tag">PingOne</span><span class="tag">1Password</span></div></div>
+<div class="tg"><b>Cloud and infrastructure</b><div class="chips"><span class="tag">AWS</span><span class="tag">Google Cloud</span><span class="tag">VMware</span><span class="tag">Hyper-V</span><span class="tag">Palo Alto</span><span class="tag">CloudFormation</span><span class="tag">StackSets</span><span class="tag">Puppet</span></div></div>
+<div class="tg"><b>Security</b><div class="chips"><span class="tag">Wiz</span><span class="tag">Lacework</span><span class="tag">Zscaler</span><span class="tag">CrowdStrike</span></div></div>
+<div class="tg"><b>Monitoring and alerting</b><div class="chips"><span class="tag">Splunk</span><span class="tag">Datadog</span><span class="tag">CloudWatch</span><span class="tag">OpsGenie</span><span class="tag">PagerDuty</span></div></div>
+<div class="tg"><b>Cost management</b><div class="chips"><span class="tag">CloudHealth</span><span class="tag">Cloudability</span><span class="tag">Apptio</span><span class="tag">CloudFix</span><span class="tag">Cloud Custodian</span></div></div>
+<div class="tg"><b>Atlassian</b><div class="chips"><span class="tag">Bamboo</span><span class="tag">Bitbucket</span><span class="tag">Confluence</span><span class="tag">Crowd</span><span class="tag">Jira (cloud and on-prem)</span></div></div>
+<div class="tg"><b>Service management</b><div class="chips"><span class="tag">ServiceNow</span><span class="tag">Zendesk</span></div></div>
+<div class="tg"><b>Automation and scripting</b><div class="chips"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Bash</span><span class="tag">PowerShell</span></div></div>
+<h2>Reference builds</h2>
+<div class="note">Coming soon: small, original reference setups built on my own accounts, such as an AWS multi-account baseline, an IAM and break-glass pattern, a Splunk deployment, and a cost dashboard, each with code and a write-up. They will be listed here as they are finished.</div>
+<a class="nx2" data-go="skills">Back to top &uarr;</a>
+</section>
+</div></div></main>
+<script>var PAGE="cloud";</script>
+<script src="js/projects-data.js"></script><script src="js/common.js"></script>
+<script>
+document.getElementById('nav').innerHTML='<a class="nx" href="index.html"><span>Home</span></a>'+CATEGORIES.map(function(c){return '<a class="nx" href="index.html#'+c.key+'"><span>'+c.label+'</span><span class="ct">'+c.projects.length+'</span></a>'}).join('')+'<div class="sep"></div><a class="nx'+(PAGE==='about'?' on':'')+'" href="about.html"><span>About</span></a><a class="nx'+(PAGE==='cloud'?' on':'')+'" href="cloud.html"><span>Cloud</span></a>';
+document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash; 2026 Jeff Molofee';
+</script><script>[].forEach.call(document.querySelectorAll('.nx2'),function(a){a.addEventListener('click',function(){document.getElementById(a.getAttribute('data-go')).scrollIntoView({behavior:'smooth'})})});</script></body></html>
