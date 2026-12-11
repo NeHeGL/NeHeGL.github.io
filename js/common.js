@@ -95,7 +95,7 @@ function initModal() {
 
 /* Sidebar links and the iOS note. */
 var FOOTER = {
-	links: [['LinkedIn', 'https://www.linkedin.com/in/jmolofee/'], ['GitHub', 'https://github.com/NeHeGL'], ['Twitter', 'https://twitter.com/NeHe']],
+	links: [['LinkedIn', 'https://www.linkedin.com/in/jmolofee/'], ['GitHub', 'https://github.com/NeHeGL'], ['Twitter', 'https://twitter.com/NeHe'], ['Ko-fi', 'https://ko-fi.com/nehegl']],
 	note: 'iOS apps are no longer available. Thank you for visiting my site!'
 };
 function footerLinksHtml(sep) {
