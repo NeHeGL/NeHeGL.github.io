@@ -6,6 +6,9 @@ var CATEGORIES = [
 	{ key: 'windows', label: 'Windows Apps',
 	  blurb: 'Desktop utilities for Windows.',
 	  ids: ['audio-capture', 'germguardian', 'network-scanner', 'x670e-e'] },
+	{ key: 'thunderbird', label: 'Thunderbird Add-ons',
+	  blurb: 'Free add-ons for the Mozilla Thunderbird mail app.',
+	  ids: ['nehes-scam-shield'] },
 	{ key: 'applepc', label: 'Apple on PC',
 	  blurb: 'Windows tools for running macOS and opening Apple disk images on a PC.',
 	  ids: ['install-macos', 'dmg-converter'] },
@@ -70,7 +73,7 @@ function detailHtml(p) {
 		'<div class="d-img"><img src="' + p.image + '" alt="' + p.title + ' screenshot"></div>' +
 		'<p class="d-desc">' + p.description + '</p>' +
 		'<div class="d-cols">' + featuresHtml(p.features) + '</div>' +
-		(p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : '<span class="d-retired">No longer available</span>') +
+		(p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : '<span class="d-retired">No longer available</span>') +
 		pressHtml(p.pressQuotes);
 }
 

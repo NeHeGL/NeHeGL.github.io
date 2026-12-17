@@ -480,6 +480,31 @@ var PROJECTS = [
 	},
 
 	{
+		id: "nehes-scam-shield",
+		section: "Thunderbird Add-ons",
+		title: "NeHe's Scam Shield",
+		tags: ["Thunderbird", "Email Security", "Runs Locally"],
+		image: "nehes-scam-shield.jpg",
+		description: "A free Thunderbird add-on that looks for scams and malicious mail. Every message you open gets a risk rating from 0 to 10, shown as a green-to-red banner with the reasons behind it. Everything runs on your computer, with no internet access.",
+		features: [
+			{ label: "Detection", items: [
+				"Failed sender checks (SPF/DKIM/DMARC)",
+				"Senders pretending to be a known brand",
+				"Links that don't go where they say",
+				"Risky attachments and callback phishing"
+			]},
+			{ label: "Actions", items: [
+				"Moves verified scams to Spam",
+				"Tags probable scams as Suspicious",
+				"Daily, weekly or monthly reports",
+				"One click to report a scam"
+			]}
+		],
+		addon: "https://addons.thunderbird.net/en-US/thunderbird/addon/nehes-scam-shield/",
+		page: "nehes-scam-shield.html"
+	},
+
+	{
 		id: "germguardian",
 		section: "Windows Apps",
 		title: "GermGuardian Tray",

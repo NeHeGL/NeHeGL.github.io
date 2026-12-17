@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeHe's Scam Shield — Jeff Molofee</title><meta name="description" content="A free Thunderbird add-on that rates every email for scam signals. Runs entirely on your computer."><link rel="stylesheet" href="page.css"><style>.pg .btn{display:inline-block;padding:13px 26px;border-radius:11px;font-weight:700;background:linear-gradient(90deg,var(--a),var(--b));color:#15101f}.pg .btn:hover{text-decoration:none;filter:brightness(1.08)}.pg .hero-shot{width:100%;display:block;border:1px solid var(--line);border-radius:14px;margin:18px 0}</style></head><body>
+<aside class="side"><img class="logo" src="logo.png" alt="NeHe" onclick="location.href='index.html'"><div class="who"><b>Jeff Molofee</b><br>Programmer, father, Apple fan.</div><nav id="nav"></nav><div class="sp"></div><div class="foot" id="foot"></div></aside>
+<main><div class="inner"><div class="pg">
+<img src="nehes-scam-shield-icon.png" alt="" width="72" height="72">
+<h1>NeHe's <em>Scam Shield</em></h1>
+<p class="lead">A free Thunderbird add-on that rates every message you open for scam signals, and tells you why.</p>
+<p><a class="btn" href="https://addons.thunderbird.net/en-US/thunderbird/addon/nehes-scam-shield/" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a></p>
+<p>Requires Thunderbird 128 or newer.</p>
+<img class="hero-shot" src="nehes-scam-shield.jpg" alt="Two messages: a green banner rating one 1 out of 10, and a red banner rating a fake invoice 9 out of 10 with the reasons listed">
+<h2>Not a spam filter</h2>
+<p>It looks for scams and malicious mail, not mail you simply did not ask for. Each message gets a rating from 0 to 10, shown as a colored banner from green (no warning signs) to red (almost certainly a scam). Click the banner to see exactly why.</p>
+<h2>What it checks</h2>
+<ul><li>Failed sender checks (SPF, DKIM and DMARC).</li><li>Senders pretending to be a known company, lookalike web addresses and disguised sender names.</li><li>Links whose text does not match where they go.</li><li>Risky and password-stealing attachments.</li><li>Fake invoices that want you to phone, payroll and boss-impersonation fraud, parcel, toll and refund lures, blackmail and more.</li><li>Your own history: mail from your contacts, or people you have written to, scores lower, unless it fails a sender check.</li></ul>
+<h2>What it does with new scam mail</h2>
+<ul><li>By default, verified scams are moved to Spam and marked read, and probable scams are tagged &ldquo;Suspicious&rdquo;.</li><li>Permanent deletion of verified scams is available, but off, and needs typed confirmation.</li><li>Mail already in your Spam folder is left alone.</li><li>Daily, weekly or monthly reports show what was flagged, with a one-click &ldquo;Not a scam&rdquo; that puts a message back.</li><li>&ldquo;Not a scam&rdquo; and &ldquo;This is a scam&rdquo; buttons teach it about your mail.</li><li>Report opens a ready-made draft to a spam-reporting service. You review it and press Send yourself.</li></ul>
+<h2 id="privacy">Privacy</h2>
+<p>The add-on collects no data and makes no network requests. Settings, a log of up to 3000 scored messages (sender, subject, Message-ID, folder, score, reasons, which can include a matching contact's email address, and what was done) and your scam choices are stored in your Thunderbird profile, and are deleted when the add-on is removed. Message text is read only to calculate the rating and is never stored or sent.</p>
+<p>The only time anything leaves your computer is when you press Send on a report draft, or open Google's report page in your web browser.</p>
+<h2>Support</h2>
+<p>Scam Shield is free. If you find it useful, you can <a href="https://ko-fi.com/nehegl" target="_blank" rel="noopener noreferrer">buy me a coffee on Ko-fi</a>.</p>
+</div></div></main>
+<script>var PAGE="scamshield";</script>
+<script src="js/projects-data.js"></script><script src="js/common.js"></script>
+<script>
+document.getElementById('nav').innerHTML='<a class="nx" href="index.html"><span>Home</span></a>'+CATEGORIES.map(function(c){return '<a class="nx" href="index.html#'+c.key+'"><span>'+c.label+'</span><span class="ct">'+c.projects.length+'</span></a>'}).join('')+'<div class="sep"></div><a class="nx'+(PAGE==='about'?' on':'')+'" href="about.html"><span>About</span></a><a class="nx'+(PAGE==='cloud'?' on':'')+'" href="cloud.html"><span>Cloud</span></a>';
+document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash; 2026 Jeff Molofee';
+</script></body></html>
