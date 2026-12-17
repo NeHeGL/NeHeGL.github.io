@@ -491,10 +491,12 @@ var PROJECTS = [
 				"Failed sender checks (SPF/DKIM/DMARC)",
 				"Senders pretending to be a known brand",
 				"Links that don't go where they say",
-				"Risky attachments and callback phishing"
+				"Risky attachments and callback phishing",
+				"Shows where links really go"
 			]},
 			{ label: "Actions", items: [
 				"Moves verified scams to Spam",
+				"Checks folders you already have",
 				"Tags probable scams as Suspicious",
 				"Daily, weekly or monthly reports",
 				"One click to report a scam"
