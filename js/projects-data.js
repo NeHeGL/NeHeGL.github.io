@@ -507,6 +507,31 @@ var PROJECTS = [
 	},
 
 	{
+		id: "nehe-easy-icloud-calendar",
+		section: "Thunderbird Add-ons",
+		title: "NeHe Easy iCloud Calendar",
+		tags: ["Thunderbird", "iCloud", "Calendar"],
+		image: "nehe-easy-icloud-calendar.png",
+		description: "A free Thunderbird add-on that connects your Apple iCloud calendars with a guided setup. It finds your calendars, creates the app-specific password Apple requires, and adds everything for you. Changes sync both ways.",
+		features: [
+			{ label: "Setup", items: [
+				"Finds all your iCloud calendars",
+				"Creates the Apple app password for you",
+				"Or paste one in yourself",
+				"More than one Apple account"
+			]},
+			{ label: "Privacy", items: [
+				"Never sees your Apple password",
+				"Talks only to Apple",
+				"Password stored encrypted",
+				"Hide a calendar without deleting it"
+			]}
+		],
+		addon: "https://addons.thunderbird.net/en-US/thunderbird/addon/nehe-easy-icloud-calendar/",
+		page: "nehe-easy-icloud-calendar.html"
+	},
+
+	{
 		id: "germguardian",
 		section: "Windows Apps",
 		title: "GermGuardian Tray",

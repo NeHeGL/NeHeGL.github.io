@@ -8,7 +8,7 @@ var CATEGORIES = [
 	  ids: ['audio-capture', 'germguardian', 'network-scanner', 'x670e-e'] },
 	{ key: 'thunderbird', label: 'Thunderbird Add-ons',
 	  blurb: 'Free add-ons for the Mozilla Thunderbird mail app.',
-	  ids: ['nehes-scam-shield'] },
+	  ids: ['nehes-scam-shield', 'nehe-easy-icloud-calendar'] },
 	{ key: 'applepc', label: 'Apple on PC',
 	  blurb: 'Windows tools for running macOS and opening Apple disk images on a PC.',
 	  ids: ['install-macos', 'dmg-converter'] },

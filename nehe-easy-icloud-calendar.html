@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeHe Easy iCloud Calendar — Jeff Molofee</title><meta name="description" content="A free Thunderbird add-on that connects your Apple iCloud calendars with a guided setup."><link rel="stylesheet" href="page.css"><style>.pg .btn{display:inline-block;padding:13px 26px;border-radius:11px;font-weight:700;background:linear-gradient(90deg,var(--a),var(--b));color:#15101f}.pg .btn:hover{text-decoration:none;filter:brightness(1.08)}.pg .hero-shot{width:100%;display:block;border:1px solid var(--line);border-radius:14px;margin:18px 0}</style></head><body>
+<aside class="side"><img class="logo" src="logo.png" alt="NeHe" onclick="location.href='index.html'"><div class="who"><b>Jeff Molofee</b><br>Programmer, father, Apple fan.</div><nav id="nav"></nav><div class="sp"></div><div class="foot" id="foot"></div></aside>
+<main><div class="inner"><div class="pg">
+<img src="nehe-easy-icloud-calendar-icon.png" alt="" width="72" height="72">
+<h1>NeHe Easy <em>iCloud Calendar</em></h1>
+<p class="lead">A free Thunderbird add-on that sets up your Apple iCloud calendars for you, so you don't have to hunt for server addresses.</p>
+<p><a class="btn" href="https://addons.thunderbird.net/en-US/thunderbird/addon/nehe-easy-icloud-calendar/" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a></p>
+<p>Requires Thunderbird 128 or newer.</p>
+<img class="hero-shot" src="nehe-easy-icloud-calendar.png" alt="The setup page: enter your Apple ID, then Open Apple and create it for me">
+<h2>How it works</h2>
+<p>Apple requires a separate &ldquo;app-specific password&rdquo; for apps like Thunderbird. The add-on can create it for you: enter your Apple ID, sign in on Apple's own page, and it creates the password and adds your calendars. You can also create the password yourself and paste it in. Thunderbird's own CalDAV support does the syncing, and changes go both ways.</p>
+<img class="hero-shot" src="nehe-easy-icloud-calendar-calendars.png" alt="A list of calendars with checkboxes to show or hide each one">
+<h2>Good to know</h2>
+<ul><li>Tick or untick calendars to show or hide them. Hiding or removing one only affects Thunderbird; nothing is deleted from iCloud.</li><li>You can connect more than one Apple account.</li><li>Two-factor authentication must be on for your Apple Account.</li><li>Automatic password creation works only when Apple's account page is in English; otherwise use the manual steps.</li><li>Not made or endorsed by Apple. Apple and iCloud are trademarks of Apple Inc.</li></ul>
+<h2 id="privacy">Privacy</h2>
+<p>The add-on collects no data and sends nothing to its author. It connects only to Apple, to find and sync your calendars. Your app-specific password is stored encrypted in your Thunderbird profile and is deleted when you remove the account or the add-on. You type your real Apple password only on Apple's own page; the add-on never reads or stores it.</p>
+<h2>Support</h2>
+<p>This add-on is free. If you find it useful, you can <a href="https://ko-fi.com/nehegl" target="_blank" rel="noopener noreferrer">buy me a coffee on Ko-fi</a>.</p>
+</div></div></main>
+<script>var PAGE="icloudcalendar";</script>
+<script src="js/projects-data.js"></script><script src="js/common.js"></script>
+<script>
+document.getElementById('nav').innerHTML='<a class="nx" href="index.html"><span>Home</span></a>'+CATEGORIES.map(function(c){return '<a class="nx" href="index.html#'+c.key+'"><span>'+c.label+'</span><span class="ct">'+c.projects.length+'</span></a>'}).join('')+'<div class="sep"></div><a class="nx'+(PAGE==='about'?' on':'')+'" href="about.html"><span>About</span></a><a class="nx'+(PAGE==='cloud'?' on':'')+'" href="cloud.html"><span>Cloud</span></a>';
+document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash; 2026 Jeff Molofee';
+</script></body></html>
