@@ -104,3 +104,14 @@ var FOOTER = {
 function footerLinksHtml(sep) {
 	return FOOTER.links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener noreferrer">' + l[0] + '</a>'; }).join(sep === undefined ? ' &middot; ' : sep);
 }
+
+// Phone menu: collapses the sidebar nav behind a button (CSS only shows it on narrow screens)
+(function () {
+	var side = document.querySelector('.side');
+	if (!side) return;
+	var btn = document.createElement('button');
+	btn.className = 'menu-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Menu'); btn.innerHTML = '<i></i>Menu';
+	side.insertBefore(btn, side.querySelector('nav'));
+	btn.addEventListener('click', function () { side.classList.toggle('open'); });
+	side.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('nav a')) side.classList.remove('open'); });
+})();
