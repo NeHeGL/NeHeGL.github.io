@@ -111,7 +111,7 @@ var allCards=[].slice.call(document.querySelectorAll('.card'));[].forEach.call(d
 [].forEach.call(document.querySelectorAll('.next'),function(a){a.addEventListener('click',function(){go(a.getAttribute('data-go'),true)})});
 function spy(){var y=window.scrollY+window.innerHeight/2,k='home';secs.forEach(function(e){if(e.offsetTop+e.offsetParent.offsetTop<=y)k=e.id});
  links.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===k)})}
-function go(k,smooth){var t=(k==='home'||!document.getElementById(k))?0:document.getElementById(k).getBoundingClientRect().top+window.scrollY;window.scrollTo({top:t,behavior:smooth?'smooth':'auto'})}
+function go(k,smooth){var phone=window.innerWidth<=860,sd=document.querySelector('.side');if(phone)sd.classList.remove('open');function run(){var el=document.getElementById(k),t=0;if(k!=='home'&&el){var c=phone&&el.querySelector('.card');t=(c||el).getBoundingClientRect().top+window.scrollY-(c?72:0)}window.scrollTo({top:t,behavior:smooth?'smooth':'auto'})}if(phone)requestAnimationFrame(function(){requestAnimationFrame(run)});else run()}
 links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();closeProject();var k=a.getAttribute('data-k');history.replaceState(null,'','#'+k);go(k,true)})});
 window.addEventListener('scroll',spy);
 document.querySelector('.side img.logo').addEventListener('click',function(){closeProject();history.replaceState(null,'','#home');go('home',true)});
