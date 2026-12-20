@@ -97,6 +97,13 @@ document.getElementById('cats').innerHTML=CATEGORIES.map(function(c){
 }).join('');
 document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash; 2026 Jeff Molofee';
 initModal();
+/* phone: any swipe moves exactly one project (hero + cards are the slides) */
+(function(){var slides=[document.querySelector('.hero')].concat([].slice.call(document.querySelectorAll('.card'))),side=document.querySelector('.side'),modal=document.getElementById('modal'),y0=0,on=false,lock=0;
+function cur(){var b=0,bd=1e9;slides.forEach(function(e,i){var d=Math.abs(e.getBoundingClientRect().top-72);if(d<bd){bd=d;b=i}});return b}
+document.addEventListener('touchstart',function(e){on=window.innerWidth<=860&&!modal.classList.contains('open')&&!side.classList.contains('open')&&e.touches.length===1;if(on)y0=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',function(e){if(on&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchend',function(e){if(!on)return;on=false;var dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)<35||Date.now()<lock)return;var i=Math.max(0,Math.min(slides.length-1,cur()+(dy>0?1:-1)));lock=Date.now()+450;slides[i].scrollIntoView({behavior:'smooth',block:'start'})},{passive:true});
+})();
 var links=[].slice.call(document.querySelectorAll('.side nav a.nv'));
 var secs=CATEGORIES.map(function(c){return document.getElementById(c.key)});
 document.getElementById('hnext').addEventListener('click',function(){(window.innerWidth<=860?document.querySelector('.card'):document.getElementById('feat')).scrollIntoView({behavior:'smooth',block:'start'})});
