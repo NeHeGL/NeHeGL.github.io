@@ -112,6 +112,10 @@ function footerLinksHtml(sep) {
 	var btn = document.createElement('button');
 	btn.className = 'menu-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Menu'); btn.innerHTML = '<i></i>Menu';
 	side.insertBefore(btn, side.querySelector('nav'));
-	btn.addEventListener('click', function () { side.classList.toggle('open'); });
+	btn.addEventListener('click', function () {
+		var nav = side.querySelector('nav'), foot = side.querySelector('.foot');
+		if (nav && foot && !nav.querySelector('.mfoot')) { var m = document.createElement('div'); m.className = 'mfoot'; m.innerHTML = foot.innerHTML; nav.appendChild(m); }
+		side.classList.toggle('open');
+	});
 	side.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('nav a')) side.classList.remove('open'); });
 })();
