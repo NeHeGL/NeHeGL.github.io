@@ -75,7 +75,7 @@ function detailHtml(p) {
 		'<div class="d-tags">' + tagsHtml(p.tags, 'd-tag') + '</div>' +
 		'<div class="d-img"><img src="' + p.image + '" alt="' + p.title + ' screenshot"></div>' +
 		'<p class="d-desc">' + p.description + '</p>' +
-		(p.audio ? '<audio class="d-audio" controls preload="metadata" src="' + p.audio + '"></audio>' : '') +
+		(p.audio ? '<div class="d-audio">' + p.audio.map(function (a) { return '<div class="d-track"><div class="d-track-name">' + a.label + ' - ' + a.lang + '</div><audio controls preload="metadata" src="' + a.src + '"></audio></div>'; }).join('') + '</div>' : '') +
 		'<div class="d-cols">' + featuresHtml(p.features) + '</div>' +
 		(p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>') +
 		pressHtml(p.pressQuotes);
@@ -85,7 +85,10 @@ function detailHtml(p) {
 function initModal() {
 	var modal = document.getElementById('modal'), body = document.getElementById('m-body');
 	var lastFocus = null;
-	function close() { var a = body.querySelector('audio'); if (a) a.pause(); modal.classList.remove('open'); document.body.classList.remove('noscroll'); if (lastFocus) lastFocus.focus(); }
+	/* Only one version plays at a time (play events don't bubble, so capture). */
+	body.addEventListener('play', function (e) { body.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); }); e.target.parentNode.classList.add('playing'); }, true);
+	body.addEventListener('pause', function (e) { e.target.parentNode.classList.remove('playing'); }, true);
+	function close() { body.querySelectorAll('audio').forEach(function (a) { a.pause(); }); modal.classList.remove('open'); document.body.classList.remove('noscroll'); if (lastFocus) lastFocus.focus(); }
 	window.closeProject = function () { if (modal.classList.contains('open')) close(); };
 	window.openProject = function (id) {
 		lastFocus = document.activeElement;
