@@ -3,6 +3,17 @@
 var PROJECTS = [
 
 	{
+		id: "moon-at-the-west-window",
+		section: "Music & More",
+		title: "\u6708\u843d\u897f\u7a97 &middot; Moon at the West Window",
+		tags: ["AI Music", "Song"],
+		image: "moon-at-the-west-window.svg",
+		description: "A song I created with AI.",
+		features: [],
+		audio: "moon-at-the-west-window.m4a"
+	},
+
+	{
 		id: "network-scanner",
 		section: "Windows Apps",
 		title: "Network Scanner",

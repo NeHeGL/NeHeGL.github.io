@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140f2e"/><stop offset="1" stop-color="#4a2457"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe9c4" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9c4" stop-opacity="0"/></radialGradient>
+<clipPath id="win"><circle cx="800" cy="410" r="300"/></clipPath>
+</defs>
+<rect width="1600" height="1000" fill="#0d0b14"/>
+<g clip-path="url(#win)">
+<rect x="500" y="110" width="600" height="600" fill="url(#sky)"/>
+<circle cx="700" cy="420" r="230" fill="url(#glow)"/>
+<circle cx="700" cy="420" r="92" fill="#ffe9c4"/>
+<path d="M500 560Q610 500 700 545T900 520T1100 540V710H500Z" fill="#1d1233"/>
+<path d="M500 620Q650 575 780 615T1100 600V710H500Z" fill="#100b1f"/>
+<path d="M1110 170C1010 210 950 200 860 290M990 214C960 260 965 300 935 345M930 232C890 220 862 228 835 205" fill="none" stroke="#0d0b14" stroke-width="14" stroke-linecap="round"/>
+<g fill="#f472b6"><circle cx="862" cy="290" r="13"/><circle cx="935" cy="347" r="11"/><circle cx="835" cy="204" r="10"/><circle cx="968" cy="272" r="9"/><circle cx="1012" cy="205" r="12"/></g>
+</g>
+<circle cx="800" cy="410" r="308" fill="none" stroke="#a78bfa" stroke-width="16"/>
+<circle cx="800" cy="410" r="336" fill="none" stroke="#43395f" stroke-width="4"/>
+<g text-anchor="middle" fill="#f2f0f9">
+<text x="800" y="852" font-family="KaiTi,STKaiti,'Kaiti SC',serif" font-size="82" letter-spacing="14">月落西窗</text>
+<text x="800" y="924" font-family="'Segoe UI',system-ui,sans-serif" font-size="38" letter-spacing="8" fill="#b4afc8">MOON AT THE WEST WINDOW</text>
+</g>
+</svg>
