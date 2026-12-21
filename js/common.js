@@ -70,12 +70,41 @@ window.dlLatest = function (a) {
 	return false;
 };
 
+/* Timed lyrics ([seconds, line] pairs); an empty line marks an instrumental break. */
+function lyricsHtml(lrc) {
+	if (!lrc) return '';
+	return '<div class="d-lyrics">' + lrc.map(function (l) { return '<button type="button" data-t="' + l[0] + '">' + (l[1] || '&#9834;') + '</button>'; }).join('') + '</div>';
+}
+
+/* Desktop: size the open lyrics box so the last card ends level with the bottom of the picture. */
+function fitLyrics() {
+	var box = document.querySelector('#m-body .d-track.open .d-lyrics'); if (!box) return;
+	box.style.height = box.style.paddingTop = box.style.paddingBottom = '';
+	if (window.innerWidth <= 860) return;
+	var gap = document.querySelector('#m-body .d-img').getBoundingClientRect().bottom - box.closest('.d-audio').lastElementChild.getBoundingClientRect().bottom;
+	var h = Math.max(90, box.offsetHeight + gap);
+	box.style.height = h + 'px';
+	box.style.paddingTop = box.style.paddingBottom = (h / 2 - 18) + 'px';
+}
+window.addEventListener('resize', fitLyrics);
+
+/* Highlights the line being sung and scrolls it to the middle of the lyrics box only. */
+function syncLyrics(audio) {
+	var box = audio.parentNode.querySelector('.d-lyrics'); if (!box) return;
+	var lines = box.children, on = null;
+	for (var i = 0; i < lines.length && +lines[i].getAttribute('data-t') <= audio.currentTime + 0.2; i++) on = lines[i];
+	var was = box.querySelector('.on'); if (was === on) return;
+	if (was) was.classList.remove('on');
+	if (on) on.classList.add('on');
+	box.scrollTo({ top: on ? on.offsetTop - (box.clientHeight - on.offsetHeight) / 2 : 0, behavior: 'smooth' });
+}
+
 function detailHtml(p) {
 	return '<h2 class="d-title">' + p.title + '</h2>' +
 		'<div class="d-tags">' + tagsHtml(p.tags, 'd-tag') + '</div>' +
 		'<div class="d-img"><img src="' + p.image + '" alt="' + p.title + ' screenshot"></div>' +
 		'<p class="d-desc">' + p.description + '</p>' +
-		(p.audio ? '<div class="d-audio">' + p.audio.map(function (a) { return '<div class="d-track"><div class="d-track-name">' + a.label + ' - ' + a.lang + '</div><audio controls preload="metadata" src="' + a.src + '"></audio></div>'; }).join('') + '</div>' : '') +
+		(p.audio ? '<div class="d-audio">' + p.audio.map(function (a) { return '<div class="d-track"><div class="d-track-name">' + a.label + ' - ' + a.lang + '</div><audio controls preload="metadata" src="' + a.src + '"></audio>' + lyricsHtml(a.lrc) + '</div>'; }).join('') + '</div>' : '') +
 		'<div class="d-cols">' + featuresHtml(p.features) + '</div>' +
 		(p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>') +
 		pressHtml(p.pressQuotes);
@@ -86,7 +115,12 @@ function initModal() {
 	var modal = document.getElementById('modal'), body = document.getElementById('m-body');
 	var lastFocus = null;
 	/* Only one version plays at a time (play events don't bubble, so capture). */
-	body.addEventListener('play', function (e) { body.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); }); e.target.parentNode.classList.add('playing'); }, true);
+	body.addEventListener('play', function (e) { body.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); }); body.querySelectorAll('.d-track').forEach(function (t) { t.classList.toggle('open', t === e.target.parentNode); }); e.target.parentNode.classList.add('playing'); fitLyrics(); syncLyrics(e.target); }, true);
+	body.addEventListener('timeupdate', function (e) { syncLyrics(e.target); }, true);
+	body.addEventListener('click', function (e) {
+		var line = e.target.closest('.d-lyrics button'); if (!line) return;
+		var a = line.closest('.d-track').querySelector('audio'); a.currentTime = +line.getAttribute('data-t'); a.play();
+	});
 	body.addEventListener('pause', function (e) { e.target.parentNode.classList.remove('playing'); }, true);
 	function close() { body.querySelectorAll('audio').forEach(function (a) { a.pause(); }); modal.classList.remove('open'); document.body.classList.remove('noscroll'); if (lastFocus) lastFocus.focus(); }
 	window.closeProject = function () { if (modal.classList.contains('open')) close(); };
