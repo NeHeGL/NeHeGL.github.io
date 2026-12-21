@@ -76,27 +76,30 @@ function lyricsHtml(lrc) {
 	return '<div class="d-lyrics">' + lrc.map(function (l) { return '<button type="button" data-t="' + l[0] + '">' + (l[1] || '&#9834;') + '</button>'; }).join('') + '</div>';
 }
 
-/* Desktop: size the open lyrics box so the last card ends level with the bottom of the picture. */
-function fitLyrics() {
+/* Desktop: the stylesheet stretches the song card to the picture's height; this spreads the five lines to fill it. */
+function fitCard() {
 	var box = document.querySelector('#m-body .d-track.open .d-lyrics'); if (!box) return;
-	box.style.height = box.style.paddingTop = box.style.paddingBottom = '';
+	box.style.paddingTop = box.style.paddingBottom = '';
+	box.style.removeProperty('--gap');
 	if (window.innerWidth <= 860) return;
-	var gap = document.querySelector('#m-body .d-img').getBoundingClientRect().bottom - box.closest('.d-audio').lastElementChild.getBoundingClientRect().bottom;
-	var h = Math.max(96, box.offsetHeight + gap);
-	box.style.height = h + 'px';
-	box.style.paddingTop = box.style.paddingBottom = (h / 2 - 18) + 'px';
+	var h = box.clientHeight;
+	box.style.paddingTop = box.style.paddingBottom = h / 2 + 'px';
+	box.style.setProperty('--gap', (h - 120) / 10 + 'px');
+	syncLyrics(box.parentNode.querySelector('audio'));
 }
-window.addEventListener('resize', fitLyrics);
+window.addEventListener('resize', fitCard);
 
 /* Highlights the line being sung and scrolls it to the middle of the lyrics box only. */
 function syncLyrics(audio) {
 	var box = audio.parentNode.querySelector('.d-lyrics'); if (!box) return;
 	var lines = box.children, on = null;
 	for (var i = 0; i < lines.length && +lines[i].getAttribute('data-t') <= audio.currentTime + 0.2; i++) on = lines[i];
-	/* Only the previous, current and next lines are visible. */
+	/* Only the current line and two on either side are visible. */
+	var at = Array.prototype.indexOf.call(lines, on);
 	for (var j = 0; j < lines.length; j++) {
 		lines[j].classList.toggle('on', lines[j] === on);
-		lines[j].classList.toggle('near', !!on && (lines[j] === on.previousElementSibling || lines[j] === on.nextElementSibling));
+		lines[j].classList.toggle('near', at >= 0 && j !== at && Math.abs(j - at) <= 2);
+		lines[j].classList.toggle('far', at >= 0 && Math.abs(j - at) === 2);
 	}
 	box.scrollTo({ top: on ? on.offsetTop - (box.clientHeight - on.offsetHeight) / 2 : 0, behavior: 'smooth' });
 }
@@ -106,7 +109,7 @@ function detailHtml(p) {
 		'<div class="d-tags">' + tagsHtml(p.tags, 'd-tag') + '</div>' +
 		'<div class="d-img"><img src="' + p.image + '" alt="' + p.title + ' screenshot"></div>' +
 		'<p class="d-desc">' + p.description + '</p>' +
-		(p.audio ? '<div class="d-audio">' + p.audio.map(function (a) { return '<div class="d-track"><div class="d-track-name">' + a.label + ' - ' + a.lang + '</div><audio controls preload="metadata" src="' + a.src + '"></audio>' + lyricsHtml(a.lrc) + '</div>'; }).join('') + '</div>' : '') +
+		(p.audio ? '<div class="d-audio">' + p.audio.map(function (a) { return '<div class="d-track open"><div class="d-track-name">' + a.label + ' - ' + a.lang + '</div><audio controls preload="metadata" src="' + a.src + '"></audio>' + lyricsHtml(a.lrc) + '</div>'; }).join('') + '</div>' : '') +
 		'<div class="d-cols">' + featuresHtml(p.features) + '</div>' +
 		(p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>') +
 		pressHtml(p.pressQuotes);
@@ -117,7 +120,7 @@ function initModal() {
 	var modal = document.getElementById('modal'), body = document.getElementById('m-body');
 	var lastFocus = null;
 	/* Only one version plays at a time (play events don't bubble, so capture). */
-	body.addEventListener('play', function (e) { body.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); }); body.querySelectorAll('.d-track').forEach(function (t) { t.classList.toggle('open', t === e.target.parentNode); }); e.target.parentNode.classList.add('playing'); fitLyrics(); syncLyrics(e.target); }, true);
+	body.addEventListener('play', function (e) { body.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); }); body.querySelectorAll('.d-track').forEach(function (t) { t.classList.toggle('open', t === e.target.parentNode); }); e.target.parentNode.classList.add('playing'); fitCard(); syncLyrics(e.target); }, true);
 	body.addEventListener('timeupdate', function (e) { syncLyrics(e.target); }, true);
 	body.addEventListener('click', function (e) {
 		var line = e.target.closest('.d-lyrics button'); if (!line) return;
@@ -133,6 +136,9 @@ function initModal() {
 		document.body.classList.add('noscroll');
 		modal.querySelector('.m-box').scrollTop = 0;
 		modal.querySelector('.m-close').focus();
+		/* Songs: lyrics are open from the start, sized once the picture has loaded. */
+		body.classList.toggle('song', !!BY_ID[id].audio);
+		if (BY_ID[id].audio) { body.querySelector('.d-img img').onload = fitCard; fitCard(); syncLyrics(body.querySelector('audio')); }
 	};
 	modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
 	modal.querySelector('.m-close').addEventListener('click', close);

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud — Jeff Molofee</title><link rel="stylesheet" href="page.css?v=2"></head><body>
+<title>Cloud — Jeff Molofee</title><link rel="stylesheet" href="page.css?v=8"></head><body>
 <aside class="side"><img class="logo" src="logo.png" alt="NeHe" onclick="location.href='index.html'"><div class="who"><b>Jeff Molofee</b><br>Programmer, father, Apple fan.</div><nav id="nav"></nav><div class="sp"></div><div class="foot" id="foot"></div></aside>
 <main><div class="inner"><div class="pg">
 <section class="cs" id="skills">
@@ -31,7 +31,7 @@
 </section>
 </div></div></main>
 <script>var PAGE="cloud";</script>
-<script src="js/projects-data.js?v=8"></script><script src="js/common.js?v=10"></script>
+<script src="js/projects-data.js?v=9"></script><script src="js/common.js?v=18"></script>
 <script>
 document.getElementById('nav').innerHTML='<a class="nx" href="index.html"><span>Home</span></a>'+CATEGORIES.map(function(c){return '<a class="nx" href="index.html#'+c.key+'"><span>'+c.label+'</span><span class="ct">'+c.projects.length+'</span></a>'}).join('')+'<div class="sep"></div><a class="nx'+(PAGE==='about'?' on':'')+'" href="about.html"><span>About</span></a><a class="nx'+(PAGE==='cloud'?' on':'')+'" href="cloud.html"><span>Cloud</span></a>';
 document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash; 2026 Jeff Molofee';
