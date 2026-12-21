@@ -82,7 +82,7 @@ function fitLyrics() {
 	box.style.height = box.style.paddingTop = box.style.paddingBottom = '';
 	if (window.innerWidth <= 860) return;
 	var gap = document.querySelector('#m-body .d-img').getBoundingClientRect().bottom - box.closest('.d-audio').lastElementChild.getBoundingClientRect().bottom;
-	var h = Math.max(90, box.offsetHeight + gap);
+	var h = Math.max(96, box.offsetHeight + gap);
 	box.style.height = h + 'px';
 	box.style.paddingTop = box.style.paddingBottom = (h / 2 - 18) + 'px';
 }
@@ -93,9 +93,11 @@ function syncLyrics(audio) {
 	var box = audio.parentNode.querySelector('.d-lyrics'); if (!box) return;
 	var lines = box.children, on = null;
 	for (var i = 0; i < lines.length && +lines[i].getAttribute('data-t') <= audio.currentTime + 0.2; i++) on = lines[i];
-	var was = box.querySelector('.on'); if (was === on) return;
-	if (was) was.classList.remove('on');
-	if (on) on.classList.add('on');
+	/* Only the previous, current and next lines are visible. */
+	for (var j = 0; j < lines.length; j++) {
+		lines[j].classList.toggle('on', lines[j] === on);
+		lines[j].classList.toggle('near', !!on && (lines[j] === on.previousElementSibling || lines[j] === on.nextElementSibling));
+	}
 	box.scrollTo({ top: on ? on.offsetTop - (box.clientHeight - on.offsetHeight) / 2 : 0, behavior: 'smooth' });
 }
 
