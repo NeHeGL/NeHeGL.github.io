@@ -8,7 +8,7 @@ var PROJECTS = [
 		title: "\u6708\u843d\u897f\u7a97 &middot; Moon at the West Window",
 		tags: ["AI Music", "Song"],
 		image: "moon-at-the-west-window.svg",
-		description: "A song I created with AI, using tools I built and a local model. It\u2019s based on \u201cGrain in Ear\u201d, one of my favorite songs.",
+		description: "A song I created with AI, using tools I built and a local model. It\u2019s in the style of \u201cGrain in Ear\u201d, one of my favorite songs.",
 		features: [],
 		audio: [
 			{ label: "\u6708\u843d\u897f\u7a97", lang: "Mandarin", src: "moon-at-the-west-window.m4a" },
