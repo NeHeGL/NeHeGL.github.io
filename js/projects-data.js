@@ -83,7 +83,7 @@ var PROJECTS = [
 				[128.0, "And I swear I heard them humming, soft and sweet and out of key,"],
 				[132.4, "The snow was white, the night was bright... and they came home to me."],
 				[139.0, "So here's to silver city bells and sleighs across the sky,"],
-				[146.7, "To cocoa in the kitchen and a slice of pump-kin pie,"],
+				[146.7, "To cocoa in the kitchen and a slice of pumpkin pie,"],
 				[151.4, "To every corny chorus that we know we know by heart,"],
 				[156.3, "The ones that pull us back together when we've drifted apart!"],
 				[161.5, "Oh, the bells are jingle-jangling and the snowman's got the beat,"],

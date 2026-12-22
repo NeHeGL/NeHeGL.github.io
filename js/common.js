@@ -20,7 +20,7 @@ var CATEGORIES = [
 	  ids: ['atari-2600-assembler', 'atari-2600-disassembler', 'gfa-tokenizer', 'gfa-detokenizer', 'pfx-unpack', 'fire-unpacker', 'ice-unpacker'] },
 	{ key: 'more', label: 'Music & More', unit: 'item',
 	  blurb: 'Other things I\u2019ve made that aren\u2019t code.',
-	  ids: ['moon-at-the-west-window'] },
+	  ids: ['moon-at-the-west-window', 'the-oldest-song-we-know'] },
 	{ key: 'ios', label: 'iOS Apps',
 	  blurb: 'My original iPhone and iPad apps. They are no longer available on the App Store.',
 	  ids: ['lord-of-the-skies', 'timeless'] }
