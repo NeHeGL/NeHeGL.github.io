@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a22"/><stop offset="1" stop-color="#5a1f2b"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<clipPath id="win"><circle cx="800" cy="410" r="300"/></clipPath>
+</defs>
+<rect width="1600" height="1000" fill="#0d0b14"/>
+<g clip-path="url(#win)">
+<rect x="500" y="110" width="600" height="600" fill="url(#sky)"/>
+<g fill="#fff6e0" opacity=".85"><circle cx="590" cy="190" r="3"/><circle cx="660" cy="150" r="2.5"/><circle cx="740" cy="215" r="2"/><circle cx="870" cy="160" r="3"/><circle cx="950" cy="205" r="2.5"/><circle cx="1040" cy="170" r="2"/><circle cx="560" cy="290" r="2"/><circle cx="1070" cy="285" r="3"/><circle cx="615" cy="250" r="2"/></g>
+<circle cx="700" cy="420" r="240" fill="url(#glow)"/>
+<circle cx="700" cy="420" r="105" fill="#14110f"/>
+<g fill="none" stroke="#3a3330" stroke-width="2"><circle cx="700" cy="420" r="94"/><circle cx="700" cy="420" r="82"/><circle cx="700" cy="420" r="70"/><circle cx="700" cy="420" r="58"/></g>
+<path d="M610 372A105 105 0 0 1 680 318" fill="none" stroke="#6b5f55" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<circle cx="700" cy="420" r="38" fill="#c8352f"/>
+<circle cx="700" cy="420" r="30" fill="none" stroke="#ffd98a" stroke-width="2"/>
+<circle cx="700" cy="420" r="6" fill="#0d0b14"/>
+<path d="M500 575Q610 520 700 560T900 535T1100 555V710H500Z" fill="#f4efe6"/>
+<path d="M500 630Q650 590 780 625T1100 612V710H500Z" fill="#d7d2dc"/>
+<path d="M1110 170C1010 210 950 200 860 290M990 214C960 260 965 300 935 345M930 232C890 220 862 228 835 205" fill="none" stroke="#0d0b14" stroke-width="14" stroke-linecap="round"/>
+<g stroke="#2e7d4f" stroke-width="9" stroke-linecap="round" fill="none"><path d="M1060 215L1010 250M1010 214L960 232M960 262L918 300M1085 190L1040 180M900 330L858 318"/></g>
+<g fill="#d9443f"><circle cx="862" cy="290" r="13"/><circle cx="935" cy="347" r="11"/><circle cx="835" cy="204" r="10"/><circle cx="968" cy="272" r="9"/><circle cx="1012" cy="205" r="12"/></g>
+<g fill="#fff"><circle cx="860" cy="286" r="3"/><circle cx="1010" cy="201" r="3"/></g>
+</g>
+<circle cx="800" cy="410" r="308" fill="none" stroke="#d9443f" stroke-width="16"/>
+<circle cx="800" cy="410" r="336" fill="none" stroke="#7a5c2e" stroke-width="4"/>
+<g text-anchor="middle" fill="#f6f1e7">
+<text x="800" y="852" font-family="Georgia,'Palatino Linotype',serif" font-style="italic" font-size="78" letter-spacing="3">The Oldest Song We Know</text>
+<text x="800" y="924" font-family="'Segoe UI',system-ui,sans-serif" font-size="36" letter-spacing="10" fill="#c9b79a">A CHRISTMAS SONG</text>
+</g>
+</svg>
