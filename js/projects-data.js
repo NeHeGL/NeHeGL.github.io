@@ -325,70 +325,26 @@ var PROJECTS = [
 	},
 
 	{
-		id: "pfx-unpack",
+		id: "st-unpacker",
 		section: "Packers",
-		title: "PFX Unpacker",
+		title: "ST Unpacker",
 		tags: ["Python", "Portable", "Atari ST"],
-		image: "pfx-unpack.jpg",
-		description: "Decompress Atari ST executables packed with PFX / PFXPAK — on Windows, with no dependencies and no installer required. Browse for a packed .prg, set the output path, and unpack in one click.",
+		image: "st-unpacker.jpg",
+		description: "Unpack Atari ST programs and data files packed with the common crunchers — UPX, PFX, Pack-Fire, Pack-Ice, Atomik, Speed Packer, LSD and more — in one window. Drop files or whole folders on it, check what was detected, and press Unpack. Also works from the command line.",
 		features: [
 			{ label: "Supported", items: [
-				"PFX / PFXPAK packed .prg files",
-				"Detects packer version automatically",
-				"Reports packed &amp; unpacked sizes"
+				"Over 20 packer formats, detected automatically",
+				"Drag and drop files or whole folders",
+				"Shows the packer and the unpacked size before you unpack",
+				"Originals are never changed or overwritten"
 			]},
 			{ label: "Distribution", items: [
-				"Single portable .exe",
-				"No installer required",
-				"Runs on Windows out of the box"
+				"Single portable program, no installer",
+				"Windows, Linux and macOS",
+				"Same program is the window and the command line"
 			]}
 		],
-		link: "https://github.com/NeHeGL/pfx-unpacker"
-	},
-
-	{
-		id: "fire-unpacker",
-		section: "Packers",
-		title: "Fire Unpacker",
-		tags: ["Python", "Portable", "Atari ST"],
-		image: "fire-unpacker.jpg",
-		description: "Decompress Atari ST executables packed with Pack-Fire (Axe of Delight) — on Windows, with no dependencies and no installer required. Browse for a packed .prg, set the output path, and unpack in one click.",
-		features: [
-			{ label: "Supported", items: [
-				"Pack-Fire v1.x self-packed executables (verified)",
-				"Pack-Fire v2 \"FIRE\"-header files (unverified)",
-				"Reports packed &amp; unpacked sizes"
-			]},
-			{ label: "Distribution", items: [
-				"Single portable .exe",
-				"No installer required",
-				"Runs on Windows out of the box"
-			]}
-		],
-		link: "https://github.com/NeHeGL/Fire-Unpacker"
-	},
-
-	{
-		id: "ice-unpacker",
-		section: "Packers",
-		title: "Ice Unpacker",
-		tags: ["Python", "Portable", "Atari ST"],
-		image: "ice-unpacker.jpg",
-		description: "Decompress Atari ST executables packed with Pack-Ice (\"ICE!\" signature) — on Windows, with no dependencies and no installer required. Browse for a packed .prg, set the output path, and unpack in one click.",
-		features: [
-			{ label: "Supported", items: [
-				"Pack-Ice (\"ICE!\" and \"Ice!\") packed .prg files",
-				"Reports compressed span &amp; unpacked size",
-				"Handles files with an embedded Ice block",
-				"Clean one-line errors on the command line"
-			]},
-			{ label: "Distribution", items: [
-				"Single portable .exe",
-				"No installer required",
-				"Runs on Windows out of the box"
-			]}
-		],
-		link: "https://github.com/NeHeGL/Ice-Unpacker"
+		link: "https://github.com/NeHeGL/ST-Unpacker"
 	},
 
 	{

@@ -17,7 +17,7 @@ var CATEGORIES = [
 	  ids: ['mame-ao', 'retro-movies', 'neon-tetris', 'frogs-and-flies'] },
 	{ key: 'atari', label: 'Atari Tools',
 	  blurb: 'Assemblers, disassemblers, unpackers and tokenizers for Atari 2600 and Atari ST.',
-	  ids: ['atari-2600-assembler', 'atari-2600-disassembler', 'gfa-tokenizer', 'gfa-detokenizer', 'pfx-unpack', 'fire-unpacker', 'ice-unpacker'] },
+	  ids: ['atari-2600-assembler', 'atari-2600-disassembler', 'gfa-tokenizer', 'gfa-detokenizer', 'st-unpacker'] },
 	{ key: 'more', label: 'Music & More', unit: 'item',
 	  blurb: 'Other things I\u2019ve made that aren\u2019t code.',
 	  ids: ['moon-at-the-west-window', 'the-oldest-song-we-know'] },
