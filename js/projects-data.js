@@ -123,21 +123,22 @@ var PROJECTS = [
 		id: "ai-avatar-studio",
 		section: "Windows Apps",
 		title: "AI Avatar Studio",
-		tags: ["Python", "FastAPI", "MiniCPM-o", "Qwen3-TTS", "FlashHead"],
+		tags: ["Python", "FastAPI", "Gemma 4", "Qwen3-TTS", "FlashHead"],
 		image: "ai-avatar-studio.jpg",
-		description: "Talk to someone you miss. Give it a photo, a voice recording and what you can tell it about a person, then have a spoken conversation with them: it hears you and can see you (MiniCPM-o 4.5), answers in a cloned voice (Qwen3-TTS) and animates the face with a lip-synced video (SoulX-FlashHead). Everything runs on your own PC &mdash; nothing you say or show is sent anywhere. Version 2 needs an NVIDIA card with 32 GB of graphics memory (24 GB may work, untested). One download, and the first run fetches the models. A public-domain demo person, an AI imitation of Franklin D. Roosevelt, is included to try.",
+		description: "Talk to someone you miss. Give it a photo, a voice recording and what you can tell it about a person, then have a spoken conversation with them: it hears you, can see you, answers in a cloned voice (Qwen3-TTS) and animates the face with a lip-synced video (SoulX-FlashHead). New in 2.1: 3x the chat model on 32 GB cards, with Google&#39;s Gemma 4 26B answering in under a second, and it recognises who is talking by face or voice. Everything runs on your own PC &mdash; nothing you say or show is sent anywhere. Made for an NVIDIA card with 32 GB of graphics memory; 16 and 24 GB cards use a smaller model. One download, and the first run fetches the models. A public-domain demo person, an AI imitation of Franklin D. Roosevelt, is included to try.",
 		features: [
 			{ label: "The person", items: [
 				"Face from your photo: webcam or upload, with plain-language photo checks",
-				"Voice cloned from your recordings",
+				"Voice cloned from your recordings, in any language",
 				"Facts: what you know about them, always treated as true",
 				"AI Learned: notes the avatar picks up in conversation, which you can read and edit"
 			]},
 			{ label: "The conversation", items: [
 				"Hands-free spoken chat, with mic and camera on/off buttons",
+				"Gemma 4 26B on 32 GB cards, with one button to switch to a smaller model",
 				"Starts answering while the reply is still being written",
 				"The face plays while it is still being rendered, with idle animation in between",
-				"Recognises people by face and remembers them"
+				"Recognises people by face or voice and keeps a memory of each, which you can read and delete"
 			]}
 		],
 		link: "https://github.com/NeHeGL/AI-Avatar-Studio"
