@@ -4,7 +4,7 @@ var CATEGORIES = [
 	  blurb: 'Local-first AI: image generation, voice, model training and computer vision that run on your own PC.',
 	  ids: ['txt2img', 'ai-avatar-studio', 'llm-training-studio', 'generate-3d-face-mesh', 'camera-effects', 'gguf-to-ollama'] },
 	{ key: 'windows', label: 'Windows Apps',
-	  blurb: 'Desktop utilities for Windows.',
+	  blurb: 'Desktop utilities with Windows releases; many also build on Linux and macOS.',
 	  ids: ['audio-capture', 'germguardian', 'network-scanner', 'x670e-e'] },
 	{ key: 'thunderbird', label: 'Thunderbird Add-ons',
 	  blurb: 'Free add-ons for the Mozilla Thunderbird mail app.',

@@ -4,7 +4,7 @@
 <aside class="side"><img class="logo" src="logo.png" alt="NeHe" onclick="location.href='index.html'"><div class="who"><b>Jeff Molofee</b><br>Programmer, father, Apple fan.</div><nav id="nav"></nav><div class="sp"></div><div class="foot" id="foot"></div></aside>
 <main><div class="inner"><div class="pg">
 <h1>About <em>Jeff Molofee</em></h1>
-<p class="lead">Cloud engineer by trade, programmer by passion. I build local AI tools, Windows apps and retro-computing utilities.</p>
+<p class="lead">Cloud engineer by trade, programmer by passion. I build local AI tools, Windows and Linux apps and retro-computing utilities.</p>
 <h2>NeHe</h2>
 <p>I created the NeHe OpenGL tutorials, a free, step-by-step course that taught a generation of programmers to build 3D graphics. I wrote them in the late 1990s and 2000s, and they're still online at <a href="https://nehe.gamedev.net" target="_blank" rel="noopener noreferrer">nehe.gamedev.net</a>. I no longer run the site, but it's good to see it still going after all these years.</p>
 <p>My code and tutorials were also the basis for the book <em>OpenGL Game Development</em>, which I contributed to. You may be able to find it in your local library.</p>
@@ -13,11 +13,11 @@
 <h2>Cloud work</h2>
 <p>More than 30 years in IT, the last decade mostly in cloud and platform engineering: identity and access, multi-account AWS, logging and monitoring, cost management and security tooling. The <a href="cloud.html">Cloud page</a> has the detail.</p>
 <h2>Passion projects</h2>
-<ul><li>Local AI tools that run on your own PC with no account or cloud, such as TXT2IMG.</li><li>Windows utilities and Apple-on-PC projects.</li><li>Retro-computing tools: a GFA BASIC decompiler for the Atari ST, a ROM identifier that works from file contents, and Atari tokenizers and assemblers.</li></ul>
+<ul><li>Local AI tools that run on your own PC with no account or cloud, such as TXT2IMG.</li><li>Desktop utilities for Windows, many also buildable on Linux and macOS, and Apple-on-PC projects.</li><li>Retro-computing tools: a GFA BASIC decompiler for the Atari ST, a ROM identifier that works from file contents, and Atari tokenizers and assemblers.</li></ul>
 <p>Everything is listed on the <a href="index.html">home page</a>. If you like what I make, you can support it on <a href="https://ko-fi.com/nehegl" target="_blank" rel="noopener noreferrer">Ko-fi</a>.</p>
 </div></div></main>
 <script>var PAGE="about";</script>
-<script src="js/projects-data.js?v=13"></script><script src="js/common.js?v=20"></script>
+<script src="js/projects-data.js?v=14"></script><script src="js/common.js?v=21"></script>
 <script>
 document.getElementById('nav').innerHTML='<a class="nx" href="index.html"><span>Home</span></a>'+CATEGORIES.map(function(c){return '<a class="nx" href="index.html#'+c.key+'"><span>'+c.label+'</span><span class="ct">'+c.projects.length+'</span></a>'}).join('')+'<div class="sep"></div><a class="nx'+(PAGE==='about'?' on':'')+'" href="about.html"><span>About</span></a><a class="nx'+(PAGE==='cloud'?' on':'')+'" href="cloud.html"><span>Cloud</span></a>';
 document.getElementById('foot').innerHTML=footerLinksHtml(' ')+'<br>2014 &ndash; 2026 Jeff Molofee';

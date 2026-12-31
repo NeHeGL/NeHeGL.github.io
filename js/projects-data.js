@@ -101,10 +101,15 @@ var PROJECTS = [
 		id: "network-scanner",
 		section: "Windows Apps",
 		title: "Network Scanner",
-		tags: ["C#", "WPF", ".NET 10", "Portable"],
+		tags: ["C#", "Windows + Linux", "Avalonia", ".NET 10", "Portable"],
 		image: "network-scanner.jpg",
 		description: "See every device on your home network and finally know what it is. Scans your subnet, works out each device&rsquo;s maker, name and open ports, and lets you label it with an owner, a location and a name you&rsquo;ll recognise. Labels follow the device by MAC address even when its IP changes, and you&rsquo;re warned when a known device turns up with a different MAC.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Discover", items: [
 				"Fast ping + ARP sweep of your subnet or any range",
 				"Host name, NetBIOS, vendor, ping, TTL &amp; open ports",
@@ -113,7 +118,7 @@ var PROJECTS = [
 			{ label: "Organise", items: [
 				"Custom labels (owner, location, name) saved by MAC",
 				"MAC change alerts and search across every column",
-				"CSV export, dark &amp; light themes, single portable .exe"
+				"CSV export, dark &amp; light themes, single portable program"
 			]}
 		],
 		link: "https://github.com/NeHeGL/Network-Scanner"
@@ -123,10 +128,15 @@ var PROJECTS = [
 		id: "ai-avatar-studio",
 		section: "Windows Apps",
 		title: "AI Avatar Studio",
-		tags: ["Python", "FastAPI", "Gemma 4", "Qwen3-TTS", "FlashHead"],
+		tags: ["Python", "Windows + Linux", "FastAPI", "Gemma 4", "Qwen3-TTS", "FlashHead"],
 		image: "ai-avatar-studio.jpg",
 		description: "Talk to someone you miss. Give it a photo, a voice recording and what you can tell it about a person, then have a spoken conversation with them: it hears you, can see you, answers in a cloned voice (Qwen3-TTS) and animates the face with a lip-synced video (SoulX-FlashHead). New in 2.1: 3x the chat model on 32 GB cards, with Google&#39;s Gemma 4 26B answering in under a second, and it recognises who is talking by face or voice. Everything runs on your own PC &mdash; nothing you say or show is sent anywhere. Made for an NVIDIA card with 32 GB of graphics memory; 16 and 24 GB cards use a smaller model. One download, and the first run fetches the models. A public-domain demo person, an AI imitation of Franklin D. Roosevelt, is included to try.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build script for Linux included",
+				"Tested mostly on Windows"
+			]},
 			{ label: "The person", items: [
 				"Face from your photo: webcam or upload, with plain-language photo checks",
 				"Voice cloned from your recordings, in any language",
@@ -148,10 +158,15 @@ var PROJECTS = [
 		id: "llm-training-studio",
 		section: "Windows Apps",
 		title: "LLM Training Studio",
-		tags: ["Python", "Flask", "LoRA · QLoRA", "GGUF"],
+		tags: ["Python", "Windows + Linux", "Flask", "LoRA · QLoRA", "GGUF"],
 		image: "llm-training-studio.jpg",
 		description: "A local LLM fine-tuning studio built with Python and Flask. Train a custom AI model on your own Q&amp;A data using LoRA / QLoRA — entirely on your machine, no cloud, no account required. Works on NVIDIA GPUs from 8 GB up to 96 GB, with safe settings chosen for you. Runs in your browser at <strong>http://localhost:5001</strong>.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build script for Linux included",
+				"Tested mostly on Windows"
+			]},
 			{ label: "Core", items: [
 				"Web-based Training Studio UI",
 				"LoRA and 4-bit QLoRA fine-tuning, answer-only loss",
@@ -175,10 +190,15 @@ var PROJECTS = [
 		id: "generate-3d-face-mesh",
 		section: "Windows Apps",
 		title: "Generate 3D Face Mesh",
-		tags: ["Python", "FastAPI", "MediaPipe", "OBJ Export"],
+		tags: ["Python", "Windows + Linux", "FastAPI", "MediaPipe", "OBJ Export"],
 		image: "generate-3d-face-mesh.jpg",
 		description: "A small local app that builds a 3D mesh of your face from your webcam. Move your head slowly around and it keeps the best photo for each angle, then blends them into one seamless skin texture. Face tracking runs in the browser with MediaPipe, bundled, so no internet is needed. Runs at <strong>http://localhost:8780</strong>.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Scan", items: [
 				"Live face tracking and pose-coverage grid",
 				"Best photo kept for each head angle",
@@ -199,10 +219,15 @@ var PROJECTS = [
 		id: "camera-effects",
 		section: "Windows Apps",
 		title: "Camera Effects Playground",
-		tags: ["Python", "PyQt6", "OpenCV", "MediaPipe"],
+		tags: ["Python", "Windows + Linux", "PyQt6", "OpenCV", "MediaPipe"],
 		image: "camera-effects.jpg",
 		description: "A real-time webcam effects application. All processing runs locally — no browser, no cloud, no external services. Built alongside my kids, who contributed ideas and tested effects live.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Effects", items: [
 				"31 real-time special effects",
 				"Face-tracked effects: Zombie, Skeleton, Mummy, Vampire, Sid Eyes, Hamster Eyes &amp; more",
@@ -222,10 +247,15 @@ var PROJECTS = [
 		id: "audio-capture",
 		section: "Windows Apps",
 		title: "Audio Capture",
-		tags: ["Python", "WASAPI", "Portable"],
+		tags: ["Python", "Windows + Linux", "WASAPI", "Portable"],
 		image: "audio-capture.jpg",
-		description: "Record what your PC is playing through speakers or headphones — not what a microphone picks up in the room. Uses Windows WASAPI loopback for a clean digital capture of browser audio, games, calls, and music, without room noise or Stereo Mix workarounds.",
+		description: "Record what your PC is playing through speakers or headphones — not what a microphone picks up in the room. Uses WASAPI loopback on Windows (PulseAudio or PipeWire on Linux) for a clean digital capture of browser audio, games, calls, and music, without room noise or Stereo Mix workarounds.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Capture", items: [
 				"WASAPI loopback from the active playback device",
 				"Live level meter while recording",
@@ -234,7 +264,7 @@ var PROJECTS = [
 			{ label: "Edit &amp; export", items: [
 				"Interactive trim timeline with preview",
 				"Export WAV, OGG, FLAC, MP3, AIFF, AU &amp; more",
-				"Single portable .exe — no installer"
+				"Single portable .exe on Windows — no installer"
 			]}
 		],
 		link: "https://github.com/NeHeGL/Audio-Capture"
@@ -244,10 +274,15 @@ var PROJECTS = [
 		id: "gguf-to-ollama",
 		section: "AI & Machine Learning",
 		title: "GGUF to Ollama",
-		tags: ["Python", "Ollama", "Hugging Face", "Portable"],
+		tags: ["Python", "Windows + Linux", "Ollama", "Hugging Face", "Portable"],
 		image: "gguf-to-ollama.jpg",
 		description: "Convert any GGUF model into an Ollama model, and re-quantize it to a smaller size if you like. Drop a model folder on the window, check the details, and click Convert. Split models are merged for you, models can be pulled straight from Hugging Face, and the bit depth can be shrunk with a clear before-and-after comparison.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Import", items: [
 				"Merges split GGUF files, which ollama pull can&rsquo;t do",
 				"Pull from Hugging Face with user/repo:quant",
@@ -256,7 +291,7 @@ var PROJECTS = [
 			{ label: "Shrink &amp; name", items: [
 				"Reads the real quant from the file header, not the file name",
 				"Optionally go smaller: Q8_0 down to Q3_K_M, never up",
-				"Single portable .exe &mdash; shows the destination before it starts"
+				"Single portable program &mdash; shows the destination before it starts"
 			]}
 		],
 		link: "https://github.com/NeHeGL/GGUF-to-Ollama"
@@ -266,19 +301,23 @@ var PROJECTS = [
 		id: "dmg-converter",
 		section: "Apple",
 		title: "Dmg Converter",
-		tags: ["C++", "Portable", "Zero deps"],
+		tags: ["C++", "Windows + Linux", "Portable", "Zero deps"],
 		image: "dmg-converter.jpg",
-		description: "Convert Apple Disk Images (.dmg) to ISO / IMG on Windows — with zero dependencies and no installer required. Dual-mode: drag &amp; drop GUI or CLI.",
+		description: "Convert Apple Disk Images (.dmg) to raw .img — with zero dependencies and no installer required. Dual-mode: drag &amp; drop GUI or CLI.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Formats", items: [
-				"Outputs .iso (HFS+) or .img (GPT/EFI)",
-				"Optional .vmdk for VirtualBox",
-				"ZLIB, RAW, ADC, BZ2 block types"
+				"Outputs a raw .img that virtual machines can boot",
+				"zlib, bzip2, LZMA, LZFSE, ADC and raw block types"
 			]},
 			{ label: "Distribution", items: [
 				"No VC++ Redistributable needed",
-				"Written in C++ — no external libraries",
-				"Single portable .exe"
+				"Written in C++ — nothing to install",
+				"Single portable .exe on Windows"
 			]}
 		],
 		link: "https://github.com/NeHeGL/Dmg-Converter"
@@ -306,10 +345,15 @@ var PROJECTS = [
 		id: "frogs-and-flies",
 		section: "Atari 2600",
 		title: "Frogs and Flies",
-		tags: ["Python", "Pygame", "Atari 2600", "2-Player"],
+		tags: ["Python", "Windows + Linux", "Pygame", "Atari 2600", "2-Player"],
 		image: "frogs-and-flies.jpg",
 		description: "A faithful Python/pygame reimplementation of the classic Frogs and Flies (Mattel Electronics, M Network label, 1982) for the Atari 2600. Two frogs compete to catch the most flies using their tongues. Jump between lily pads, avoid the pond, and out-eat your opponent!",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Gameplay", items: [
 				"2-player local versus",
 				"Pixel-art Atari 2600 aesthetic",
@@ -329,10 +373,15 @@ var PROJECTS = [
 		id: "st-unpacker",
 		section: "Packers",
 		title: "ST Unpacker",
-		tags: ["Python", "Portable", "Atari ST"],
+		tags: ["Python", "Windows + Linux", "Portable", "Atari ST"],
 		image: "st-unpacker.jpg",
 		description: "Unpack Atari ST programs and data files packed with the common crunchers — UPX, PFX, Pack-Fire, Pack-Ice, Atomik, Speed Packer, LSD and more — in one window. Drop files or whole folders on it, check what was detected, and press Unpack. Also works from the command line.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Supported", items: [
 				"Over 20 packer formats, detected automatically",
 				"Drag and drop files or whole folders",
@@ -341,7 +390,6 @@ var PROJECTS = [
 			]},
 			{ label: "Distribution", items: [
 				"Single portable program, no installer",
-				"Windows, Linux and macOS",
 				"Same program is the window and the command line"
 			]}
 		],
@@ -352,19 +400,24 @@ var PROJECTS = [
 		id: "gfa-detokenizer",
 		section: "Atari ST",
 		title: "GFA Detokenizer",
-		tags: ["Python", "Portable", "Atari ST"],
+		tags: ["Python", "Windows + Linux", "Portable", "Atari ST"],
 		image: "gfa-detokenizer.jpg",
-		description: "Convert GFA-BASIC tokenized .gfa source files back into readable .lst listings — on Windows, with no dependencies and no installer required. Browse for a .gfa file and convert it in one click.",
+		description: "Convert GFA-BASIC tokenized .gfa source files back into readable .lst listings, with no dependencies and no installer required. Browse for a .gfa file and convert it in one click.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Supported", items: [
 				"GFA-BASIC 3.5x / 3.60TT E and GBE 3.78 .gfa files",
 				"Listings match the real editors&rsquo; own exports, line for line",
 				"Reconstructs indentation, comments &amp; control flow"
 			]},
 			{ label: "Distribution", items: [
-				"Single portable .exe",
+				"Single portable .exe on Windows",
 				"No installer required",
-				"Runs on Windows out of the box"
+				"The Windows release runs out of the box"
 			]}
 		],
 		link: "https://github.com/NeHeGL/GFA-Detokenizer"
@@ -374,10 +427,15 @@ var PROJECTS = [
 		id: "gfa-tokenizer",
 		section: "Atari ST",
 		title: "GFA Tokenizer",
-		tags: ["Python", "Portable", "Atari ST"],
+		tags: ["Python", "Windows + Linux", "Portable", "Atari ST"],
 		image: "gfa-tokenizer.jpg",
-		description: "Convert readable GFA-BASIC .lst source listings into tokenized .gfa files the Atari ST GFA-BASIC editor can load and compile — on Windows, with no dependencies and no installer required. Browse for a .lst file and convert it in one click.",
+		description: "Convert readable GFA-BASIC .lst source listings into tokenized .gfa files the Atari ST GFA-BASIC editor can load and compile, with no dependencies and no installer required. Browse for a .lst file and convert it in one click.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Supported", items: [
 				"GFA-BASIC 3.5x / 3.60TT E and GBE 3.78, chosen per file",
 				"Every statement keyword tokenized exactly as the real editors do",
@@ -385,9 +443,9 @@ var PROJECTS = [
 				"Lines the editor can&rsquo;t tokenize can be kept as comments"
 			]},
 			{ label: "Distribution", items: [
-				"Single portable .exe",
+				"Single portable .exe on Windows",
 				"No installer required",
-				"Runs on Windows out of the box"
+				"The Windows release runs out of the box"
 			]}
 		],
 		link: "https://github.com/NeHeGL/GFA-Tokenizer"
@@ -397,10 +455,15 @@ var PROJECTS = [
 		id: "retro-movies",
 		section: "Retro & Games",
 		title: "Retro Movies",
-		tags: ["C++", "Win32", "Family"],
+		tags: ["C#", "Windows + Linux", "Avalonia", "Family"],
 		image: "retro-movies.jpg",
-		description: "A Windows desktop app for families who love classic films and want a simple way to keep track of what they have watched, what they want to revisit, and what they want to recommend next.",
+		description: "A desktop app for families who love classic films and want a simple way to keep track of what they have watched, what they want to revisit, and what they want to recommend next.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Features", items: [
 				"Curated collection of classic movies",
 				"Mark titles watched, rate &amp; comment",
@@ -408,7 +471,7 @@ var PROJECTS = [
 			]},
 			{ label: "Sorting", items: [
 				"By genre, title, year, box office revenue",
-				"Lightweight — built with C++ and Win32"
+				"The same program on every system, built with C# and Avalonia"
 			]}
 		],
 		link: "https://github.com/NeHeGL/Retro-Movies"
@@ -418,10 +481,15 @@ var PROJECTS = [
 		id: "txt2img",
 		section: "Windows Apps",
 		title: "TXT2IMG",
-		tags: ["C#", "WinUI 3", "FLUX.2 Klein", "SDXL", "100% Local"],
+		tags: ["C#", "Windows + Linux", "Avalonia", "FLUX.2 Klein", "SDXL", "100% Local"],
 		image: "txt2img.jpg",
 		description: "Generate images from text entirely on your own PC, with two AI models in one simple app: FLUX.2 Klein and SDXL. No account, no API keys, no cloud, no setup. Download, extract, run.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Linux not yet tested with a graphics card; macOS untested"
+			]},
 			{ label: "Features", items: [
 				"76 hand-tuned styles &mdash; Oil Painting, Anime, Cyberpunk, Wax Sculpture, X-Ray &amp; more",
 				"Real display sizes from 240p to 2K, plus AI upscale to 4K or 8K",
@@ -442,10 +510,15 @@ var PROJECTS = [
 		id: "neon-tetris",
 		section: "Retro & Games",
 		title: "Neon Tetris",
-		tags: ["Python", "Pygame", "AI-Generated"],
+		tags: ["Python", "Windows + Linux", "Pygame", "AI-Generated"],
 		image: "neon-tetris.jpg",
 		description: "A single-file Python/pygame Tetris clone with a neon cyberpunk visual theme. This one is an example of what can be created with good AI prompting rather than hand-written code — it's not presented as original human-authored work.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Gameplay", items: [
 				"Standard 7-piece set with SRS-style rotation",
 				"Soft drop and hard drop",
@@ -487,10 +560,15 @@ var PROJECTS = [
 		id: "atari-2600-disassembler",
 		section: "Atari 2600",
 		title: "Atari 2600 Smart Disassembler",
-		tags: ["Python", "6502", "Atari 2600", "Reverse Engineering"],
+		tags: ["Python", "Windows + Linux", "6502", "Atari 2600", "Reverse Engineering"],
 		image: "atari-2600-disassembler.jpg",
 		description: "An intelligent 6502 disassembler for Atari 2600 ROMs. Uses code flow analysis, CPU simulation, and pattern recognition to produce clean, reassemblable assembly — built to pair with the companion Assembler for a full disassemble &rarr; tweak &rarr; reassemble round trip.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Analysis", items: [
 				"Code flow analysis from the RESET vector",
 				"CPU simulation for near-100% code coverage",
@@ -511,10 +589,15 @@ var PROJECTS = [
 		id: "atari-2600-assembler",
 		section: "Atari 2600",
 		title: "Atari 2600 Assembler",
-		tags: ["Python", "6502", "Atari 2600", "Assembler"],
+		tags: ["Python", "Windows + Linux", "6502", "Atari 2600", "Assembler"],
 		image: "atari-2600-assembler.jpg",
 		description: "A complete two-pass 6502 assembler for Atari 2600 ROMs, built to reassemble output from the companion Smart Disassembler — but fully capable of assembling any standard 6502/6507 source file.",
 		features: [
+			{ label: "Platforms", items: [
+				"Release download for Windows",
+				"Build scripts for Linux and macOS included",
+				"Tested on Windows and Ubuntu; macOS untested"
+			]},
 			{ label: "Core", items: [
 				"Full 6502/6507 instruction set, incl. illegal opcodes",
 				"Two-pass assembly with automatic label resolution",
