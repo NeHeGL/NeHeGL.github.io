@@ -107,7 +107,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Discover", items: [
@@ -134,7 +134,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build script for Linux included",
+				"One setup script (setup.sh) for Linux",
 				"Tested mostly on Windows"
 			]},
 			{ label: "The person", items: [
@@ -164,7 +164,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build script for Linux included",
+				"One setup script (setup.sh) for Linux",
 				"Tested mostly on Windows"
 			]},
 			{ label: "Core", items: [
@@ -196,7 +196,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Scan", items: [
@@ -225,7 +225,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Effects", items: [
@@ -253,7 +253,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Capture", items: [
@@ -280,7 +280,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Import", items: [
@@ -307,7 +307,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Formats", items: [
@@ -351,7 +351,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Gameplay", items: [
@@ -379,7 +379,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Supported", items: [
@@ -406,7 +406,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Supported", items: [
@@ -433,7 +433,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Supported", items: [
@@ -461,7 +461,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Features", items: [
@@ -487,7 +487,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Linux not yet tested with a graphics card; macOS untested"
 			]},
 			{ label: "Features", items: [
@@ -516,7 +516,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Gameplay", items: [
@@ -566,7 +566,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Analysis", items: [
@@ -595,7 +595,7 @@ var PROJECTS = [
 		features: [
 			{ label: "Platforms", items: [
 				"Release download for Windows",
-				"Build scripts for Linux and macOS included",
+				"One setup script (setup.sh) for Linux and macOS",
 				"Tested on Windows and Ubuntu; macOS untested"
 			]},
 			{ label: "Core", items: [
