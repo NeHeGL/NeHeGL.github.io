@@ -144,7 +144,7 @@ function detailHtml(p) {
 	var lists = (p.features || []).filter(function (g) { return g.label !== 'Platforms'; });
 	var first = lists.length ? [lists[0]] : [];
 	var rest = lists.slice(1);
-	var buttons = (p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a>' + downloadHtml(p) + '</div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>');
+	var buttons = (p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns">' + downloadHtml(p) + '<a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>');
 	return '<h2 class="d-title">' + p.title + '</h2>' +
 		'<div class="d-tags">' + tagsHtml(p.tags, 'd-tag') + '</div>' +
 		'<div class="d-img"><img src="' + p.image + '" alt="' + p.title + ' screenshot"></div>' +
