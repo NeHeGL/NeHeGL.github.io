@@ -49,7 +49,8 @@ function tagsHtml(tags, cls) {
 }
 
 function featuresHtml(features) {
-	return features.map(function (g) {
+	// Platforms goes last, so the feature lists sit side by side at the top
+	return features.filter(function (g) { return g.label !== 'Platforms'; }).concat(features.filter(function (g) { return g.label === 'Platforms'; })).map(function (g) {
 		return '<div class="d-col"><div class="d-label">' + g.label + '</div><ul>' +
 			g.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
 	}).join('');
