@@ -101,7 +101,7 @@ var PROJECTS = [
 		id: "network-scanner",
 		section: "Windows Apps",
 		title: "Network Scanner",
-		tags: ["C#", "Windows + Linux", "Avalonia", ".NET 10", "Portable"],
+		tags: ["C#", "Windows + Mac + Linux", "Avalonia", ".NET 10", "Portable"],
 		image: "network-scanner.jpg",
 		description: "See every device on your home network and finally know what it is. Scans your subnet, works out each device&rsquo;s maker, name and open ports, and lets you label it with an owner, a location and a name you&rsquo;ll recognise. Labels follow the device by MAC address even when its IP changes, and you&rsquo;re warned when a known device turns up with a different MAC.",
 		features: [
@@ -190,7 +190,7 @@ var PROJECTS = [
 		id: "generate-3d-face-mesh",
 		section: "Windows Apps",
 		title: "Generate 3D Face Mesh",
-		tags: ["Python", "Windows + Linux", "FastAPI", "MediaPipe", "OBJ Export"],
+		tags: ["Python", "Windows + Mac + Linux", "FastAPI", "MediaPipe", "OBJ Export"],
 		image: "generate-3d-face-mesh.jpg",
 		description: "A small local app that builds a 3D mesh of your face from your webcam. Move your head slowly around and it keeps the best photo for each angle, then blends them into one seamless skin texture. Face tracking runs in the browser with MediaPipe, bundled, so no internet is needed. Runs at <strong>http://localhost:8780</strong>.",
 		features: [
@@ -219,7 +219,7 @@ var PROJECTS = [
 		id: "camera-effects",
 		section: "Windows Apps",
 		title: "Camera Effects Playground",
-		tags: ["Python", "Windows + Linux", "PyQt6", "OpenCV", "MediaPipe"],
+		tags: ["Python", "Windows + Mac + Linux", "PyQt6", "OpenCV", "MediaPipe"],
 		image: "camera-effects.jpg",
 		description: "A real-time webcam effects application. All processing runs locally — no browser, no cloud, no external services. Built alongside my kids, who contributed ideas and tested effects live.",
 		features: [
@@ -247,7 +247,7 @@ var PROJECTS = [
 		id: "audio-capture",
 		section: "Windows Apps",
 		title: "Audio Capture",
-		tags: ["Python", "Windows + Linux", "WASAPI", "Portable"],
+		tags: ["Python", "Windows + Mac + Linux", "WASAPI", "Portable"],
 		image: "audio-capture.jpg",
 		description: "Record what your PC is playing through speakers or headphones — not what a microphone picks up in the room. Uses WASAPI loopback on Windows (PulseAudio or PipeWire on Linux) for a clean digital capture of browser audio, games, calls, and music, without room noise or Stereo Mix workarounds.",
 		features: [
@@ -274,7 +274,7 @@ var PROJECTS = [
 		id: "gguf-to-ollama",
 		section: "AI & Machine Learning",
 		title: "GGUF to Ollama",
-		tags: ["Python", "Windows + Linux", "Ollama", "Hugging Face", "Portable"],
+		tags: ["Python", "Windows + Mac + Linux", "Ollama", "Hugging Face", "Portable"],
 		image: "gguf-to-ollama.jpg",
 		description: "Convert any GGUF model into an Ollama model, and re-quantize it to a smaller size if you like. Drop a model folder on the window, check the details, and click Convert. Split models are merged for you, models can be pulled straight from Hugging Face, and the bit depth can be shrunk with a clear before-and-after comparison.",
 		features: [
@@ -301,7 +301,7 @@ var PROJECTS = [
 		id: "dmg-converter",
 		section: "Apple",
 		title: "Dmg Converter",
-		tags: ["C++", "Windows + Linux", "Portable", "Zero deps"],
+		tags: ["C++", "Windows + Mac + Linux", "Portable", "Zero deps"],
 		image: "dmg-converter.jpg",
 		description: "Convert Apple Disk Images (.dmg) to raw .img — with zero dependencies and no installer required. Dual-mode: drag &amp; drop GUI or CLI.",
 		features: [
@@ -345,7 +345,7 @@ var PROJECTS = [
 		id: "frogs-and-flies",
 		section: "Atari 2600",
 		title: "Frogs and Flies",
-		tags: ["Python", "Windows + Linux", "Pygame", "Atari 2600", "2-Player"],
+		tags: ["Python", "Windows + Mac + Linux", "Pygame", "Atari 2600", "2-Player"],
 		image: "frogs-and-flies.jpg",
 		description: "A faithful Python/pygame reimplementation of the classic Frogs and Flies (Mattel Electronics, M Network label, 1982) for the Atari 2600. Two frogs compete to catch the most flies using their tongues. Jump between lily pads, avoid the pond, and out-eat your opponent!",
 		features: [
@@ -373,7 +373,7 @@ var PROJECTS = [
 		id: "st-unpacker",
 		section: "Packers",
 		title: "ST Unpacker",
-		tags: ["Python", "Windows + Linux", "Portable", "Atari ST"],
+		tags: ["Python", "Windows + Mac + Linux", "Portable", "Atari ST"],
 		image: "st-unpacker.jpg",
 		description: "Unpack Atari ST programs and data files packed with the common crunchers — UPX, PFX, Pack-Fire, Pack-Ice, Atomik, Speed Packer, LSD and more — in one window. Drop files or whole folders on it, check what was detected, and press Unpack. Also works from the command line.",
 		features: [
@@ -400,7 +400,7 @@ var PROJECTS = [
 		id: "gfa-detokenizer",
 		section: "Atari ST",
 		title: "GFA Detokenizer",
-		tags: ["Python", "Windows + Linux", "Portable", "Atari ST"],
+		tags: ["Python", "Windows + Mac + Linux", "Portable", "Atari ST"],
 		image: "gfa-detokenizer.jpg",
 		description: "Convert GFA-BASIC tokenized .gfa source files back into readable .lst listings, with no dependencies and no installer required. Browse for a .gfa file and convert it in one click.",
 		features: [
@@ -427,7 +427,7 @@ var PROJECTS = [
 		id: "gfa-tokenizer",
 		section: "Atari ST",
 		title: "GFA Tokenizer",
-		tags: ["Python", "Windows + Linux", "Portable", "Atari ST"],
+		tags: ["Python", "Windows + Mac + Linux", "Portable", "Atari ST"],
 		image: "gfa-tokenizer.jpg",
 		description: "Convert readable GFA-BASIC .lst source listings into tokenized .gfa files the Atari ST GFA-BASIC editor can load and compile, with no dependencies and no installer required. Browse for a .lst file and convert it in one click.",
 		features: [
@@ -455,7 +455,7 @@ var PROJECTS = [
 		id: "retro-movies",
 		section: "Retro & Games",
 		title: "Retro Movies",
-		tags: ["C#", "Windows + Linux", "Avalonia", "Family"],
+		tags: ["C#", "Windows + Mac + Linux", "Avalonia", "Family"],
 		image: "retro-movies.jpg",
 		description: "A desktop app for families who love classic films and want a simple way to keep track of what they have watched, what they want to revisit, and what they want to recommend next.",
 		features: [
@@ -481,7 +481,7 @@ var PROJECTS = [
 		id: "txt2img",
 		section: "Windows Apps",
 		title: "TXT2IMG",
-		tags: ["C#", "Windows + Linux", "Avalonia", "FLUX.2 Klein", "SDXL", "100% Local"],
+		tags: ["C#", "Windows + Mac + Linux", "Avalonia", "FLUX.2 Klein", "SDXL", "100% Local"],
 		image: "txt2img.jpg",
 		description: "Generate images from text entirely on your own PC, with two AI models in one simple app: FLUX.2 Klein and SDXL. No account, no API keys, no cloud, no setup. Download, extract, run.",
 		features: [
@@ -510,7 +510,7 @@ var PROJECTS = [
 		id: "neon-tetris",
 		section: "Retro & Games",
 		title: "Neon Tetris",
-		tags: ["Python", "Windows + Linux", "Pygame", "AI-Generated"],
+		tags: ["Python", "Windows + Mac + Linux", "Pygame", "AI-Generated"],
 		image: "neon-tetris.jpg",
 		description: "A single-file Python/pygame Tetris clone with a neon cyberpunk visual theme. This one is an example of what can be created with good AI prompting rather than hand-written code — it's not presented as original human-authored work.",
 		features: [
@@ -560,7 +560,7 @@ var PROJECTS = [
 		id: "atari-2600-disassembler",
 		section: "Atari 2600",
 		title: "Atari 2600 Smart Disassembler",
-		tags: ["Python", "Windows + Linux", "6502", "Atari 2600", "Reverse Engineering"],
+		tags: ["Python", "Windows + Mac + Linux", "6502", "Atari 2600", "Reverse Engineering"],
 		image: "atari-2600-disassembler.jpg",
 		description: "An intelligent 6502 disassembler for Atari 2600 ROMs. Uses code flow analysis, CPU simulation, and pattern recognition to produce clean, reassemblable assembly — built to pair with the companion Assembler for a full disassemble &rarr; tweak &rarr; reassemble round trip.",
 		features: [
@@ -589,7 +589,7 @@ var PROJECTS = [
 		id: "atari-2600-assembler",
 		section: "Atari 2600",
 		title: "Atari 2600 Assembler",
-		tags: ["Python", "Windows + Linux", "6502", "Atari 2600", "Assembler"],
+		tags: ["Python", "Windows + Mac + Linux", "6502", "Atari 2600", "Assembler"],
 		image: "atari-2600-assembler.jpg",
 		description: "A complete two-pass 6502 assembler for Atari 2600 ROMs, built to reassemble output from the companion Smart Disassembler — but fully capable of assembling any standard 6502/6507 source file.",
 		features: [

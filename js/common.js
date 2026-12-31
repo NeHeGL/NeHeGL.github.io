@@ -61,11 +61,45 @@ function pressHtml(p) {
 	return '<div class="d-press">' + p.map(function (q) { return q.source + ' &mdash; ' + q.html; }).join('<br>') + '</div>';
 }
 
-/* Resolve the newest release's .zip via the GitHub API on click; falls back to the releases page. */
+/* One download button, for the visitor's system; the other systems are small links under it. */
+var OS_NAMES = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
+var OS_FILES = { windows: /windows.*\.zip$/i, mac: /macos.*\.tar\.gz$/i, linux: /linux.*\.tar\.gz$/i };
+
+/* What the browser says it runs on; anything unclear (phones, hidden details) counts as Windows. */
+function visitorOs() {
+	var u = navigator.userAgent || '';
+	if (/iPhone|iPad|Android/.test(u)) return 'windows';
+	if (/Macintosh|Mac OS X/.test(u)) return 'mac';
+	return /Linux|X11/.test(u) ? 'linux' : 'windows';
+}
+
+/* The systems a project has downloads for, from its Platforms list; null when it is Windows only. */
+function systemsOf(p) {
+	var g = (p.features || []).filter(function (f) { return f.label === 'Platforms'; })[0];
+	if (!g) return null;
+	return /macOS/.test(g.items.join(' ')) ? ['windows', 'mac', 'linux'] : ['windows', 'linux'];
+}
+
+function downloadHtml(p) {
+	var repo = p.link.replace(/^.*github\.com\//, '');
+	function link(os, cls, text) {
+		return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + p.link + '/releases/latest" data-repo="' + repo + '"' +
+			(os ? ' data-os="' + os + '"' : '') + ' onclick="return dlLatest(this)">' + text + '</a>';
+	}
+	var all = systemsOf(p);
+	if (!all) return link('', 'd-link d-dl', 'Download latest (.zip)');
+	var mine = all.indexOf(visitorOs()) >= 0 ? visitorOs() : 'windows';
+	return link(mine, 'd-link d-dl', 'Download for ' + OS_NAMES[mine]) +
+		'<div class="d-also">Also for ' + all.filter(function (o) { return o !== mine; }).map(function (o) { return link(o, '', OS_NAMES[o]); }).join(' &middot; ') + '</div>';
+}
+
+/* Resolve the file in the newest release via the GitHub API on click; falls back to the releases page. */
 window.dlLatest = function (a) {
-	var repo = a.getAttribute('data-repo');
+	var repo = a.getAttribute('data-repo'), want = OS_FILES[a.getAttribute('data-os') || visitorOs()];
 	fetch('https://api.github.com/repos/' + repo + '/releases/latest').then(function (r) { return r.json(); }).then(function (j) {
-		var z = (j.assets || []).filter(function (x) { return /\.zip$/i.test(x.name); })[0];
+		var files = j.assets || [];
+		var z = files.filter(function (x) { return want.test(x.name); })[0] ||
+			(a.getAttribute('data-os') ? null : files.filter(function (x) { return /\.zip$/i.test(x.name); })[0]);
 		window.location.href = z ? z.browser_download_url : a.href;
 	}).catch(function () { window.location.href = a.href; });
 	return false;
@@ -110,7 +144,7 @@ function detailHtml(p) {
 	var lists = (p.features || []).filter(function (g) { return g.label !== 'Platforms'; });
 	var first = lists.length ? [lists[0]] : [];
 	var rest = lists.slice(1);
-	var buttons = (p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>');
+	var buttons = (p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a>' + downloadHtml(p) + '</div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>');
 	return '<h2 class="d-title">' + p.title + '</h2>' +
 		'<div class="d-tags">' + tagsHtml(p.tags, 'd-tag') + '</div>' +
 		'<div class="d-img"><img src="' + p.image + '" alt="' + p.title + ' screenshot"></div>' +
