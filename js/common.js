@@ -61,7 +61,7 @@ function pressHtml(p) {
 	return '<div class="d-press">' + p.map(function (q) { return q.source + ' &mdash; ' + q.html; }).join('<br>') + '</div>';
 }
 
-/* One download button, for the visitor's system; the others are on the release page. */
+/* One download button, for the visitor's system; the others are in an outlined box under it. */
 var OS_NAMES = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
 var OS_FILES = { windows: /windows.*\.zip$/i, mac: /macos.*\.tar\.gz$/i, linux: /linux.*\.tar\.gz$/i };
 
@@ -89,7 +89,8 @@ function downloadHtml(p) {
 	var all = systemsOf(p);
 	if (!all) return link('', 'd-link d-dl', 'Download latest (.zip)');
 	var mine = all.indexOf(visitorOs()) >= 0 ? visitorOs() : 'windows';
-	return link(mine, 'd-link d-dl', 'Download for ' + OS_NAMES[mine]);
+	return link(mine, 'd-link d-dl', 'Download for ' + OS_NAMES[mine]) +
+		'<div class="d-also">Also for ' + all.filter(function (o) { return o !== mine; }).map(function (o) { return link(o, '', OS_NAMES[o]); }).join(' &middot; ') + '</div>';
 }
 
 /* Resolve the file in the newest release via the GitHub API on click; falls back to the releases page. */
