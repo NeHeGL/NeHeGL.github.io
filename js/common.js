@@ -106,13 +106,17 @@ function syncLyrics(audio) {
 }
 
 function detailHtml(p) {
+	// two columns: the first list with the buttons right under it, everything else beside them
+	var lists = (p.features || []).filter(function (g) { return g.label !== 'Platforms'; });
+	var first = lists.length ? [lists[0]] : [];
+	var rest = (p.features || []).filter(function (g) { return g !== lists[0]; });
+	var buttons = (p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>');
 	return '<h2 class="d-title">' + p.title + '</h2>' +
 		'<div class="d-tags">' + tagsHtml(p.tags, 'd-tag') + '</div>' +
 		'<div class="d-img"><img src="' + p.image + '" alt="' + p.title + ' screenshot"></div>' +
 		'<p class="d-desc">' + p.description + '</p>' +
 		(p.audio ? '<div class="d-audio">' + p.audio.map(function (a) { return '<div class="d-track open"><div class="d-track-name">' + a.label + ' - ' + a.lang + '</div><audio controls preload="metadata" src="' + a.src + '"></audio>' + lyricsHtml(a.lrc) + '</div>'; }).join('') + '</div>' : '') +
-		'<div class="d-cols">' + featuresHtml(p.features) + '</div>' +
-		(p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>') +
+		'<div class="d-cols"><div class="d-side">' + featuresHtml(first) + buttons + '</div><div class="d-side">' + featuresHtml(rest) + '</div></div>' +
 		pressHtml(p.pressQuotes);
 }
 
