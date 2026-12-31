@@ -113,7 +113,7 @@ function detailHtml(p) {
 	// Platforms is one small line under the buttons, not a list of its own
 	var platforms = (p.features || []).filter(function (g) { return g.label === 'Platforms'; })[0];
 	var mac = platforms && /macOS/.test(platforms.items[1] || '');
-	var note = platforms ? '<div class="d-plat">Windows download &middot; Linux' + (mac ? ' and Mac' : '') + ': run setup.sh' + (mac ? ' (Mac untested)' : '') + '</div>' : '';
+	var note = platforms ? '<div class="d-plat">The download is for Windows. Linux' + (mac ? ' and Mac' : '') + ': get the source on GitHub and run setup.sh' + (mac ? ' (Mac untested)' : '') + '.</div>' : '';
 	var buttons = (p.addon ? '<div class="d-btns"><a class="d-link d-dl" href="' + p.addon + '" target="_blank" rel="noopener">Get it on Thunderbird Add-ons &rarr;</a>' + (p.page ? '<a class="d-link" href="' + p.page + '">More about it</a>' : '') + '</div>' : p.link ? '<div class="d-btns"><a class="d-link" href="' + p.link + '" target="_blank" rel="noopener">View source on GitHub &rarr;</a><a class="d-link d-dl" href="' + p.link + '/releases/latest" data-repo="' + p.link.replace(/^.*github\.com\//, '') + '" onclick="return dlLatest(this)">Download latest (.zip)</a></div>' : p.audio ? '' : '<span class="d-retired">No longer available</span>');
 	return '<h2 class="d-title">' + p.title + '</h2>' +
 		'<div class="d-tags">' + tagsHtml(p.tags, 'd-tag') + '</div>' +
